@@ -1,0 +1,10 @@
+*.so
+*.dylib
+*.dll
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+venv/
+checkpoints_*/
+*.log
