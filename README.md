@@ -17,6 +17,18 @@
 - **`Test-Time Compute` 实时推理搜索**：突破早期强化学习仅做 `0-ply` 直出的局限，在 `KL` 信任域先验约束下融合隐牌采样 `3-Ply Blueprint Expectimax` 与多核 `Zobrist-TT` 精确残局求解。
 - **进程内向量化与 `bfloat16` 硬件对齐**：以原生 C++17 零拷贝批量博弈引擎配合现代 GPU `TensorCore bfloat16` 混合精度吞吐，消除传统多机 Actor-Learner 架构的通信与序列化瓶颈。
 
+下表汇总了三代斗地主系统在资源消耗与技术路线上的差异：
+
+| 对比维度 | DouZero | PerfectDou | OpenDou |
+| :--- | :--- | :--- | :--- |
+| **发表机构** | ICML 2021 快手 | NeurIPS 2022 网易 / 上交 / CMU | 2026 开源项目 |
+| **核心算法** | Deep Monte-Carlo | Distributed IMPALA-PPO + PTIE | Vectorized bf16 PPO + Detached PTIE + SWA |
+| **训练算力** | 4 GPU + 48 核服务器数天 | 880 核 CPU + 8 GPU 集群 | 单张 RTX 4090 约 18 GPU-hours |
+| **训练样本** | 约 100 亿 frames | 25 亿 frames | 约 3 亿 frames |
+| **动作空间** | 全量精确合法动作 | 621 类抽象主牌 + 规则带牌 | 全量 27472 种精确动作 + SetContext |
+| **全局与隐牌** | 无 Critic | 共享主干 Critic + 最小手数奖励 | 显式 Belief Head + 解耦双向 Transformer Critic |
+| **推理期搜索** | 无搜索直出 | 无搜索直出 | 3-Ply Blueprint Expectimax + Zobrist-TT |
+
 ![OpenDou Live Endgame Thinking Demo](assets/opendou_demo.svg)
 
 ---
