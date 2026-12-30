@@ -4,7 +4,7 @@
 
 **OpenDou** 是一个基于 C++17 与 PyTorch 构建的全量开源斗地主强化学习与实时搜索框架，核心指标如下：
 
-- **训练算力**：单张 RTX 4090 训练约 18 GPU-hours
+- **训练算力**：单张 RTX 4090 训练约 8 GPU-hours
 - **样本效率**：仅需约 3 亿 frames，不到 *PerfectDou* 的八分之一
 - **复式胜率**：官方环境对阵 *PerfectDou* 达 **56.5%**，对阵 *DouZero ADP* 达 **56.5%–58.0%**
 - **思考延迟**：纯网络直出不足 3 ms，开启实时残局搜索约 70 至 180 ms
@@ -23,7 +23,7 @@
 | :--- | :--- | :--- | :--- |
 | **发表机构** | ICML 2021 快手 | NeurIPS 2022 网易 / 上交 / CMU | 2026 开源项目 |
 | **核心算法** | Deep Monte-Carlo | Distributed IMPALA-PPO + PTIE | Vectorized bf16 PPO + Detached PTIE + SWA |
-| **训练算力** | 4 GPU + 48 核服务器数天 | 880 核 CPU + 8 GPU 集群 | 单张 RTX 4090 约 18 GPU-hours |
+| **训练算力** | 4 GPU + 48 核服务器数天 | 880 核 CPU + 8 GPU 集群 | 单张 RTX 4090 约 8 GPU-hours |
 | **训练样本** | 约 100 亿 frames | 25 亿 frames | 约 3 亿 frames |
 | **动作空间** | 全量精确合法动作 | 621 类抽象主牌 + 规则带牌 | 全量 27472 种精确动作 + SetContext |
 | **全局与隐牌** | 无 Critic | 共享主干 Critic + 最小手数奖励 | 显式 Belief Head + 解耦双向 Transformer Critic |
