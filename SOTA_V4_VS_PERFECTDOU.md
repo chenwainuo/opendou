@@ -2,19 +2,20 @@
 
 ## 1. 核心概览
 
-2022 年发表于 NeurIPS 的 *PerfectDou* 代表了上一代分布式 `IMPALA + MLP/LSTM` 博弈系统的顶峰，但其架构受限于跨进程通信开销、有损动作抽象、共享主干梯度干扰以及零搜索直出。2026 年的 **OpenDou** 融合了近四年大模型与强化学习领域的四项核心技术突破，在单张消费级显卡上实现了全面超越：
-
-- **现代 `Transformer + MoE + SetContext` 网络**：以多尺度牌点卷积、全历史因果注意力、分角色专家网络与候选动作集合交互取代展平 `MLP` 与短窗口 `LSTM`，原生评估全量精确牌型。
-- **梯度解耦后训练与 `Model Soup`**：切断三方明牌 `Oracle Critic` 向策略主干的反向梯度，配合显式 `Belief Head` 逐牌点隐牌监督与 `Model Soup` 轨迹权重平均，大幅提升样本效率与收敛稳定性。
-- **`Test-Time Compute` 混合搜索扩展**：将 `KL` 先验锚定的中盘 `3-Ply Blueprint Expectimax` 与残局多核 `Zobrist-TT Alpha-Beta` 精确算杀相结合，释放推理期实时计算红利。
-- **单机 `C++17` 向量化加 `bfloat16` 吞吐**：用进程内零拷贝 C++17 批量模拟器配合 `TensorCore bfloat16` 训练，以单卡算力取代百核分布式集群。
-
-系统核心对比指标如下：
+**OpenDou** 针对 *PerfectDou* 与 *DouZero* 的架构短板重新设计了强化学习与搜索栈，核心指标如下：
 
 - **训练算力**：单张 RTX 4090 训练约 18 GPU-hours，取代 880 核 CPU 加 8 GPU 分布式集群
 - **样本效率**：约 3 亿训练 frames 完成反超，不到 *PerfectDou* 25 亿 frames 的八分之一
 - **正面胜率**：官方复式环境对阵 *PerfectDou* 达 **56.5%**，千局对阵 *DouZero ADP* 达 **56.5%**
 - **思考延迟**：纯网络直出不足 3 ms，开启残局精确搜索单步约 70 至 180 ms
+- **全栈开源**：C++17 引擎、`Detached PTIE` 训练器、多核残局求解器与权重全部公开
+
+2022 年发表于 NeurIPS 的 *PerfectDou* 受限于上一代分布式 `IMPALA + MLP/LSTM` 架构，不得不依赖庞大 CPU 集群进行跨进程采样，并将动作空间裁剪为有损抽象类别且仅靠单次前向直出；而在 2026 年，后大模型时代与推理扩展范式沉淀的四项关键技术，让单张消费级显卡实现了跨代反超：
+
+- **现代 `Transformer + MoE + SetContext` 网络**：以多尺度牌点卷积、全历史因果注意力、分角色专家网络与候选动作集合交互取代展平 `MLP` 与短窗口 `LSTM`，原生评估全量精确牌型。
+- **梯度解耦后训练与 `Model Soup`**：切断三方明牌 `Oracle Critic` 向策略主干的反向梯度，配合显式 `Belief Head` 逐牌点隐牌监督与 `Model Soup` 轨迹权重平均，大幅提升样本效率与收敛稳定性。
+- **`Test-Time Compute` 混合搜索扩展**：将 `KL` 先验锚定的中盘 `3-Ply Blueprint Expectimax` 与残局多核 `Zobrist-TT Alpha-Beta` 精确算杀相结合，释放推理期实时计算红利。
+- **单机 `C++17` 向量化加 `bfloat16` 吞吐**：用进程内零拷贝 C++17 批量模拟器配合 `TensorCore bfloat16` 训练，以单卡算力取代百核分布式集群。
 
 ---
 
