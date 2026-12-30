@@ -2,7 +2,14 @@
 
 ## 1. 项目简介
 
-**OpenDou** 是一个基于 C++17 与 PyTorch 构建的全量开源斗地主强化学习与实时搜索框架，核心指标如下：
+**OpenDou** 是一个基于 C++17 与 PyTorch 构建的全量开源斗地主强化学习与实时搜索框架。2022 年的 *PerfectDou* 受限于上一代分布式 `IMPALA + MLP/LSTM` 架构，不得不依赖大规模 CPU 集群进行跨进程采样，并将动作空间裁剪为有损抽象类别且仅靠单次前向直出；而在 2026 年，后大模型时代与推理扩展范式沉淀的四项关键技术，让单张消费级显卡实现了跨代反超：
+
+- **现代 `Transformer + MoE` 归纳偏置**：用全历史 `Causal Transformer`、分角色 `Role-Specialized MoE` 与 `SetContext` 集合注意力取代展平全连接层与短视 `LSTM`，无需动作裁剪即可精确评估每一种出牌与剩余手牌组合。
+- **后训练稳定化与 `Model Soup`**：借鉴现代大模型 `PPO` 表征保护经验，切断全知 `Oracle Critic` 对非完全信息主干的梯度污染，结合显式 `Belief Head` 隐牌闭环与 `Model Soup` 权重平均消除策略环路震荡。
+- **`Test-Time Compute` 实时推理搜索**：突破早期强化学习仅做 `0-ply` 直出的局限，在 `KL` 信任域先验约束下融合隐牌采样 `3-Ply Blueprint Expectimax` 与多核 `Zobrist-TT` 精确残局求解。
+- **进程内向量化与 `bfloat16` 硬件对齐**：以原生 C++17 零拷贝批量博弈引擎配合现代 GPU `TensorCore bfloat16` 混合精度吞吐，消除传统多机 Actor-Learner 架构的通信与序列化瓶颈。
+
+项目核心指标概览如下：
 
 - **训练算力**：单张 RTX 4090 训练约 18 GPU-hours
 - **样本效率**：仅需约 3 亿 frames，不到 *PerfectDou* 的八分之一
