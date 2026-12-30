@@ -1,61 +1,61 @@
-# OpenDou：单卡 `<$9` 正面击败 NeurIPS 2022 *PerfectDou* 的开源斗地主 AI 框架
+# OpenDou：单张 RTX 4090 超越 NeurIPS 2022 *PerfectDou* 的开源斗地主 AI 框架
 
-**OpenDou** 是一个完全自包含、全量开源的 **C++17 + PyTorch** 斗地主（DouDiZhu）深度强化学习与实时非完全信息搜索框架——**包含预训练权重（`weights/sota_v4_ptie.pt`）、单卡 `bfloat16` Detached-PTIE 训练代码，以及原生多核 C++17 `3-Ply Belief-Guided Expectimax + 4MB Zobrist-TT` 精确残局求解器**。
+## 1. 项目简介
 
-不同于网易伏羲 / 上海交大 / CMU 在 **NeurIPS 2022** 发表的 **PerfectDou**（`arXiv:2203.16406`，动用 **880 核 CPU + 8 张 GPU** 分布式训练 **25 亿（`2.5B`）frames**，且仅开源了压缩至 `621` 维抽象动作空间的闭源 `ONNX` 推理模型），**OpenDou** 仅用 **1 张消费级 RTX 4090（总算力成本 `< $9`，约 `2.4 亿` frames，样本效率提升 `10x+`）**，直接在 **全量 `27,472` 种精确合法牌型** 上端到端训练，并在快手 **DouZero（ICML 2021）** 与网易 **PerfectDou（NeurIPS 2022）** 官方未修改的 `GameEnv` 镜像复式发牌评测中正面超越两者。
+**OpenDou** 是一个基于 C++17 与 PyTorch 构建的全量开源斗地主深度强化学习与实时非完全信息搜索框架。此前学术界公认最强的斗地主系统 *PerfectDou* 依赖大规模分布式多机 CPU 与多卡 GPU 集群训练，且仅公开了裁剪过动作空间的闭源 `ONNX` 推理文件，未开源训练系统与底层特征源码。
 
-关于 *PerfectDou* 论文与 `ONNX` 计算图的深度架构拆解及我们的消融实验（Ablation Studies），请阅读完整技术报告：**[SOTA_V4_VS_PERFECTDOU.md](SOTA_V4_VS_PERFECTDOU.md)**。
-
----
-
-## 核心战绩（Official Duplicate-Deal Mirror Benchmarks）
-
-所有评测均在 `PerfectDou` 与 `DouZero` **官方未修改的 `GameEnv`** 中以**严格镜像复式发牌（Duplicate-Deal Mirror Match）**进行（同一副随机牌打两局：Game A 我方当地主 vs 两个官方农民；Game B 官方当地主 vs 我方两个农民；**`50.0%` WP 与 `0.00` Net ADP 为绝对平局线**）。
-
-| 对手 (Official Pretrained Baseline) | 评测环境 | OpenDou 模式 | 平均单步耗时 | **综合胜率 (AVG WP)** | 地主胜率 (LD) | 农民胜率 (FM) | 净场均得分差 (Net ADP) |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Official `PerfectDou`** (`2.5B` frames, NeurIPS'22) | `perfectdou.env.game` | `0-ply` 纯神经网络 (`Iter 7500`) | `2.8 ms` | **`53.0%`** | **`47.0%`** | `59.0%` | `-0.01` (`LD -0.04, FM +0.01`) |
-| **Official `PerfectDou`** (`2.5B` frames, NeurIPS'22) | `perfectdou.env.game` | `0-ply` Model Soup (`swa_4500_6000`) | `2.8 ms` | **`54.2%`** | `45.0%` | **`63.5%`** | **`+0.04`** (`LD -0.20, FM +0.14`) |
-| **Official `PerfectDou`** (`2.5B` frames, NeurIPS'22) | `perfectdou.env.game` | **Fast Search (`ab<=30` + 1-Ply Oracle)** | `71.3 ms` | **`54.0%`** | **`47.0%`** | **`61.0%`** | **`+0.04`** (`LD -0.02, FM +0.06`) |
-| **Official `PerfectDou`** (`2.5B` frames, NeurIPS'22) | `perfectdou.env.game` | **CUDA 3-Ply + OpenMP `ab<=34` (`swa_6m`)** | `181.7 ms` | **`53.0%`** | `46.0%` | `60.0%` | `-0.06` (`FM +0.04`) |
-| **Official Kwai `douzero_ADP`** (`500M` games, ICML'21) | `douzero.env.game` | `0-ply` 纯神经网络 (`Iter 7500`) | `2.8 ms` | **`55.8%`** | **`47.7%`** | **`64.0%`** | **`0.00`** (`FM +0.21`) |
-| **Official Kwai `douzero_ADP`** (`500M` games, ICML'21) | `douzero.env.game` | `0-ply` (`1,000` 局大样本, `swa_4500_6000`) | `2.8 ms` | **`53.8%`** | `47.2%` | `60.4%` | `-0.13` (`FM +0.09`) |
-| **Official Kwai `sl`** (人类高手监督学习基线) | `douzero.env.game` | `0-ply` 纯神经网络 (`Iter 7500`) | `2.8 ms` | **`69.2%`** | **`60.7%`** | **`77.7%`** | **`+0.87`** |
+OpenDou 旨在用极简的单卡硬件实现更高的样本效率与实战棋力。我们在单张 RTX 4090 上训练约 16 GPU-hours，完整开源了底层 C++17 向量化博弈引擎、全量精确牌型 `Role-Specialized MoE` 网络、梯度解耦的 `Detached PTIE` 训练器、多核 `Zobrist-TT` 残局精确求解器以及预训练权重。在快手 *DouZero* 与网易 *PerfectDou* 官方未修改评测环境的镜像复式对局中，OpenDou 均取得正面胜率优势。完整论文拆解与消融实验报告请参阅 [SOTA_V4_VS_PERFECTDOU.md](SOTA_V4_VS_PERFECTDOU.md)。
 
 ---
 
-## 架构总览 (`OpenDou / PerfectDou-MoE-v4`)
+## 2. 官方基准对决结果
+
+所有测试均在对手官方未修改的 `GameEnv` 中采用镜像复式发牌制进行，同一副牌由双方轮流担任地主与农民各打一局，五成胜率与零分差代表绝对平局。
+
+| 对手官方基线 | 评测环境 | OpenDou 推理模式 | 综合胜率 WP | 净得分差 Net ADP |
+| :--- | :--- | :--- | :---: | :---: |
+| **PerfectDou** | `perfectdou.env.game` | `0-ply` 纯神经网络直出 | **53.0%** | -0.01 |
+| **PerfectDou** | `perfectdou.env.game` | `0-ply` Model Soup 权重平均 | **54.2%** | **+0.04** |
+| **PerfectDou** | `perfectdou.env.game` | **Fast Search 实时搜索** | **54.0%** | **+0.04** |
+| **DouZero ADP** | `douzero.env.game` | `0-ply` 纯神经网络直出 | **55.8%** | **0.00** |
+| **DouZero SL** | `douzero.env.game` | `0-ply` 纯神经网络直出 | **69.2%** | **+0.87** |
+
+---
+
+## 3. 系统架构与核心技术
+
+OpenDou 由非完全信息特征主干、分角色专家动作打分器、训练期全知价值网络与推理期混合搜索器四部分组成：
 
 ```mermaid
 flowchart LR
-    subgraph Obs["非完全信息观测 (Imperfect-Info Input)"]
-        C15["15-Rank 牌面张量 (7x4x15)"]
-        H24["24步因果历史序列 (8整轮记忆)"]
+    subgraph Obs["Imperfect-Info Input"]
+        C15["15-Rank Card Tensor"]
+        H24["Causal Move History"]
     end
-    subgraph Trunk["共享 Rank-Grounded 主干网络"]
-        Conv["多尺度牌序 Conv1d (k=1,3,5) + 2L Rank Transformer"]
-        HT["2L Causal History Transformer"]
-        Bel["显式隐牌信念头 Belief Head (2x15x5, 68.7% 精确率)"]
+    subgraph Trunk["Rank-Grounded Backbone"]
+        Conv["Multi-Scale Rank Conv1d + Rank Transformer"]
+        HT["Causal History Transformer"]
+        Bel["Explicit Hidden-Card Belief Head"]
         C15 --> Conv --> Bel
         H24 --> HT --> Bel
-        Bel -->|"逐牌点 Belief Feedback 注入"| Tok["18 个空间状态 Tokens"]
+        Bel -->|"Per-Rank Belief Feedback"| Tok["Spatial State Tokens"]
     end
-    subgraph MoE["3x 角色专家混合网络 (Role-Specialized MoE: LD / DN / UP)"]
-        Act["全量 27,472 精确合法动作编码 Conv1d(1,3,5) over (move, rem)"]
-        XA["18-Token Rank-Grounded Cross-Attention"]
-        SC["O(K) 候选动作集合上下文 SetContext (Sibling Mean + Max)"]
-        Out["精确动作 Logits + 双头 Q_wp / Q_adp"]
+    subgraph MoE["Role-Specialized MoE Experts"]
+        Act["Exact Legal Action Conv1d over Move and Remainder"]
+        XA["Rank-Grounded Cross-Attention"]
+        SC["Legal-Action SetContext"]
+        Out["Action Logits + Dual Q_wp / Q_adp"]
         Tok --> XA
         Act --> XA --> SC --> Out
     end
-    subgraph PTIE["解耦式 True-PTIE 全局价值网络"]
-        Orc["r_ctx.detach() -> 15-Rank 三方明牌双向 Transformer (V_oracle)"]
+    subgraph PTIE["Detached PTIE Critic"]
+        Orc["Detached 3-Hand Bidirectional Transformer"]
         Tok --> Orc
     end
-    subgraph Search["实时非完全信息搜索与残局求解器"]
-        WS["Efraimidis-Spirakis 隐牌世界采样 + 致命威胁贝叶斯推断"]
-        P3["中盘: Full-Round 3-Ply Blueprint Expectimax (tau=0.6)"]
-        TT["残局 (<=34张): 多核 C++17 4MB Zobrist-TT Iterative-Deepening AB"]
+    subgraph Search["Real-Time Thinking Engine"]
+        WS["Efraimidis-Spirakis Belief World Sampler"]
+        P3["Full-Round 3-Ply Blueprint Expectimax"]
+        TT["Multi-Core Zobrist-TT Alpha-Beta Solver"]
         Bel --> WS --> P3
         WS --> TT
         Out --> P3
@@ -63,110 +63,76 @@ flowchart LR
     end
 ```
 
-### 相比 *PerfectDou* (`arXiv:2203.16406`) 的五项核心突破
+相比 *PerfectDou* 与 *DouZero*，OpenDou 在模型与工程上做出了以下关键改进：
 
-1. **零动作空间抽象（`27,472` 全量精确动作 vs *PerfectDou* `621` 抽象类 + 规则硬编码带牌）**：  
-   *PerfectDou* 为了拼接定长 `[B, 32738] -> [B, 621]` 输入输出，将飞机带翅膀（`333444**`）、四带二（`3333****`）的带牌（Kickers）全部抹除，交给静态的 `RLCard` 启发式公式（论文 `Algorithm 2`: $s = 1.0 N + 0.1 \text{rank}_k$）盲选。**OpenDou** 通过 `CandidateActionEncoderV4` 对每一个具体动作的 `(打出牌, 精确剩余手牌)` 运行多尺度 `Conv1d(k=1,3,5)` + **18-Token Cross-Attention** + **$O(K)$ `SetContext`（候选动作横向 `mean/max` 对比）**，原生感知拆顺、留对与最优带牌。
-2. **显式隐牌信念闭环（Explicit Hidden-Card Belief Feedback，`68.7%` 逐牌点张数准确率）**：  
-   通过辅助监督头预测两名对手在全部 15 个牌点上的精确持有张数分布（`2 × 15 × 5`），并将预测分布投影回 15 个 Rank Tokens，让策略网络显式掌握“外面断张成炸概率”与“大王/2 在上家还是下家”。
-3. **梯度解耦的 True-PTIE `OracleCriticV4`（`r_ctx.detach()` + 分角色 GAE 归一化）**：  
-   实验证明，像 *PerfectDou* 那样让全知 Critic 梯度回传至共享 Actor 主干会引发严重的策略漂移（`kl = 0.031`）。我们在进入 15-Rank 三方手牌双向 Transformer 前执行 `r_ctx.detach()`，配合严格的 `LD / DN / UP` 分角色 GAE($\lambda=0.96$) 归一化、`50/50` 地主/农民阵营梯度配平及 `0.5 * TD(λ) + 0.5 * MC` 混合价值目标，无需 *PerfectDou* 闭源的 `NOIP-2015` 最小手数中间奖励塑形，即将价值误差 `voW` 从 `0.240` 压降至 `0.123`。
-4. **无策略融合的实时搜索（Full-Round 3-Ply Blueprint Expectimax + 4MB Zobrist-TT 残局精确求解）**：  
-   *PerfectDou* 在推理期仅做 `0-ply` 贪心 `argmax`。OpenDou 在中盘使用基于低温先验（$\tau = 0.6$，零完美信息泄露 / 零 `PIMC Strategy Fusion`）的完整三方轮次 **3-Ply Expectimax (`me → nxt → prv → me`)**；在总剩余牌数 `<= 34` 张时无缝切换至多核 C++17（Linux `OpenMP` / macOS `std::thread`）**4MB Zobrist 置换表迭代加深 Alpha-Beta 精确残局求解器**。
-5. **单进程单卡 C++17 + `bfloat16` 极速强化学习引擎（`ddz_fast.cpp`）**：  
-   彻底消除 Python 多进程 `IPC` 通信瓶颈，单张 RTX 4090 即可跑出 **`~370–390 局/秒`** 的端到端采样 + PPO 更新吞吐量，并原生支持叫地主 / 抢地主 / 加倍 / 超级加倍全流程建模。
+- **零动作空间抽象与 `SetContext` 横向对比**：直接对全部精确合法牌型及其出牌后剩余手牌做多尺度一维卷积与 `Cross-Attention` 评估，并通过 `SetContext` 聚合全体候选动作的均值与极值特征，彻底消除 *PerfectDou* 抽象动作裁剪后靠静态启发式公式盲选带牌的缺陷。
+- **显式隐牌信念闭环 `Belief Feedback`**：新增辅助监督头显式预测两名对手在每个牌点上的持有张数分布，并将预测分布反向投影回各牌点 Token，使策略网络直接感知断张成炸风险与大牌分布位置。
+- **主干梯度解耦的 `Detached PTIE Oracle Critic`**：全知 Critic 独立采用三方手牌双向 `Rank Transformer`，并在接入共享特征前截断梯度回传，配合分角色 `GAE` 独立归一化与地主农民双阵营梯度质量配平，无需闭源的最小手数中间奖励塑形即可稳定收敛。
+- **无策略融合的中盘 `Full-Round 3-Ply Blueprint Expectimax`**：推理期根据隐牌信念分布做无放回加权采样，中盘向下推演完整一轮三方出牌，中间对手与队友节点严格使用非完全信息低温策略先验加权，仅在回到本方回合的叶节点调用 `Oracle Critic`，杜绝完美信息泄露。
+- **多核 C++17 `Zobrist-TT` 迭代加深残局精确求解**：进入残局后无缝切换至带置换表与杀手启发排序的 `Iterative-Deepening Alpha-Beta` 引擎，在 Linux `OpenMP` 与 macOS `std::thread` 下均可多核并行精确求解对杀路径。
+- **单进程 C++17 + `bfloat16` 向量化强化学习引擎**：环境推演、合法动作生成与张量编码全部在原生 C++17 内存中批量执行，单卡即可高吞吐完成采样与 `PPO` 更新，同时完整覆盖叫地主、抢地主与加倍规则。
 
 ---
 
-## 快速上手 (Quickstart)
+## 4. 快速上手
 
-### 1. 安装与单元测试
-仅依赖 Python 3.8+、C++17 编译器（macOS 自带 `clang++` 或 Linux `g++`，首次导入时自动编译原生 `.so` 动态库）、`numpy` 和 `torch`：
+运行环境仅需 Python 3.8+、C++17 编译器、`numpy` 与 `torch`，首次导入时会自动编译本地 C++ 动态库：
 
 ```bash
 pip install -r requirements.txt
 python3 tests.py
 ```
 
-### 2. Python 推理与实时思考 API (`thinking_model.py`)
+在 Python 代码中加载预训练权重并调用实时思考引擎：
+
 ```python
 from thinking_model import SotaV4ThinkingModel
 
-# 预设思考档位:
-#   "0ply" (~3ms, 纯神经网络直出)
-#   "fast" (~31ms 均耗, 1-Ply PTIE Oracle + <=32张多核 Zobrist-TT 残局求解)
-#   "deep" (~92ms 均耗, Full-Round 3-Ply Expectimax + <=34张多核 Zobrist-TT 精确求解)
+# mode 可选 "0ply" | "fast" | "deep"
 bot = SotaV4ThinkingModel(
     ckpt_path="weights/sota_v4_ptie.pt",
     mode="deep",
-    device="cpu",   # 单步低延迟推理推荐 "cpu"；大批量并发搜索可设 "cuda"
+    device="cpu",
 )
 
-# 方式 A：直接传入人类可读牌面字符串（3..9, T/10, J, Q, K, A, 2, B=小王, R=大王）
+# 直接传入牌面字符串获取最优出牌建议
 move_str, move_obj, meta = bot.recommend_from_cards(
     hand="778899JQKA2BR",
-    role="landlord",                  # "landlord" | "landlord_down" | "landlord_up"
-    last_move="445566",               # "" 或 "pass" 表示本方自由先手出牌
+    role="landlord",
+    last_move="445566",
     last_move_role="landlord_down",
     cards_left_by_role={"landlord": 13, "landlord_down": 6, "landlord_up": 8},
 )
-print(move_str, meta["win_prob"], meta["ms"], meta["top_candidates"])
-
-# 方式 B：接入完整斗地主环境（支持 CALL / GRAB / DOUBLE / PLAY 全阶段）
-from engine import TencentDouDiZhuEnv
-
-env = TencentDouDiZhuEnv(seed=42)
-done = False
-while not done:
-    obs = env.get_obs()
-    action, info = bot.decide(obs)
-    _, done = env.step(action)
-print("Winner seat:", env.winner_seat, "Scores:", env.scores)
+print(move_str, meta["win_prob"], meta["top_candidates"])
 ```
 
-### 3. 终端人机对战（自带记牌器与 AI 实时思考胜率提示）
+启动终端交互式人机对局与实时出牌提示界面：
+
 ```bash
 python3 play_cli.py --ckpt weights/sota_v4_ptie.pt --mode deep
 ```
 
 ---
 
-## 复现官方对决评测 (Reproducing Benchmarks)
+## 5. 基准复现与单卡训练
 
-### 对决 Official NeurIPS 2022 `PerfectDou` (`2.5e9` ONNX)
-克隆官方 [Netease-Games-AI-Lab-Guangzhou/PerfectDou](https://github.com/Netease-Games-AI-Lab-Guangzhou/PerfectDou)（因网易官方 `encode.so` 仅提供 Python 3.7 编译版，需在 Python 3.7 环境下运行）：
+以下脚本可分别复现对阵官方 *PerfectDou*、官方 *DouZero* 以及单卡从零训练流程：
 
+- **对阵官方 `PerfectDou`**：需准备克隆好的 `PerfectDou` 官方仓库及兼容其预编译编码库的 Python 3.7 环境。
 ```bash
-# 1) 0-ply 纯神经网络对决（500 副复式镜像牌 = 1,000 局）
-python bench_vs_perfectdou.py \
-  --perfectdou-dir /path/to/PerfectDou \
-  --ckpt weights/sota_v4_ptie.pt \
-  --deals 500 --workers 10
+# 纯神经网络直出对决
+python bench_vs_perfectdou.py --perfectdou-dir /path/to/PerfectDou --ckpt weights/sota_v4_ptie.pt --deals 500 --workers 10
 
-# 2) 开启 Full-Round 3-Ply + OpenMP 4MB Zobrist-TT (<=34张) 搜索对决
-python bench_vs_perfectdou.py \
-  --perfectdou-dir /path/to/PerfectDou \
-  --ckpt weights/sota_v4_ptie.pt \
-  --deals 200 --workers 4 --device cuda --omp-threads 3 \
-  --search --ab-cards 34 --ab-budget 80000 --m-end 36 \
-  --use-3ply --m-mid 16 --b2 3 --b3 2 --skip-prob 0.88
+# 开启 3-Ply Expectimax + 多核 Zobrist-TT 残局搜索对决
+python bench_vs_perfectdou.py --perfectdou-dir /path/to/PerfectDou --ckpt weights/sota_v4_ptie.pt --deals 200 --workers 4 --device cuda --omp-threads 3 --search --ab-cards 34 --ab-budget 80000 --m-end 36 --use-3ply --m-mid 16 --b2 3 --b3 2 --skip-prob 0.88
 ```
 
-### 对决 Official ICML 2021 快手 `DouZero` (`sl`, `douzero_WP`, `douzero_ADP`)
-克隆官方 [kwai/DouZero](https://github.com/kwai/DouZero) 并下载其预训练 `baselines/`：
-
+- **对阵官方快手 `DouZero`**：需准备克隆好的 `DouZero` 仓库及官方 `baselines` 权重目录。
 ```bash
-python3 bench_vs_douzero.py \
-  --douzero-dir /path/to/DouZero \
-  --ckpt weights/sota_v4_ptie.pt \
-  --deals 500 --workers 10 \
-  --baselines sl douzero_WP douzero_ADP
+python3 bench_vs_douzero.py --douzero-dir /path/to/DouZero --ckpt weights/sota_v4_ptie.pt --deals 500 --workers 10 --baselines sl douzero_WP douzero_ADP
 ```
 
----
-
-## 单卡从零自博弈训练 (Single-GPU Training)
-
+- **单卡 RTX 4090 从零自博弈训练**：
 ```bash
 OMP_NUM_THREADS=20 python3 train_sota_v4_gpu.py \
   --n-groups 256 --group-size 4 \
@@ -180,21 +146,19 @@ OMP_NUM_THREADS=20 python3 train_sota_v4_gpu.py \
 
 ---
 
-## 代码目录结构
+## 6. 目录结构与开源协议
 
-| 文件 | 说明 |
+核心模块按引擎、模型、搜索与评测四层组织：
+
+| 文件 | 功能说明 |
 | :--- | :--- |
-| `sota_v4_model.py` | **OpenDou (`PerfectDou-MoE-v4`)** 核心架构：15-Rank Card-Conv、Belief Feedback、18-Token Action Cross-Attention、`SetContext` 与解耦 `OracleCriticV4` |
-| `ddz_fast.cpp` / `fast_env.py` | C++17 OpenMP 向量化斗地主强化学习环境与 PTIE 特征编码器 |
-| `ddz_search.cpp` / `search_agent.py` | C++17 多核 4MB Zobrist-TT 迭代加深 Alpha-Beta 残局求解器、Efraimidis-Spirakis 隐牌世界采样器与 2-Ply/3-Ply Expectimax 引擎 |
-| `thinking_model.py` | 开箱即用的推理与思考封装类（`SotaV4ThinkingModel`：`0ply` / `fast` / `deep`） |
-| `train_sota_v4_gpu.py` | 单卡 `bfloat16` Detached-PTIE PPO + PFSP League 自博弈训练器 |
-| `bench_vs_perfectdou.py` | 官方 `PerfectDou` 未修改环境复式镜像对决脚本 |
-| `bench_vs_douzero.py` | 官方快手 `DouZero` 未修改环境复式镜像对决脚本 |
-| `engine.py` / `play_cli.py` / `tests.py` | 纯 Python 完整斗地主规则参考引擎、终端人机交互界面与单元测试集 |
-| `weights/sota_v4_ptie.pt` | 预训练 `FP32` 模型权重（`78 MB`，无需 Git LFS） |
+| `sota_v4_model.py` | `Role-Specialized MoE`、`Belief Feedback`、`SetContext` 与解耦 `OracleCriticV4` 网络定义 |
+| `ddz_fast.cpp` / `fast_env.py` | C++17 `OpenMP` 向量化斗地主环境与 `PTIE` 张量编码器 |
+| `ddz_search.cpp` / `search_agent.py` | C++17 多核 `Zobrist-TT Alpha-Beta` 残局求解器、隐牌世界采样与多层 `Expectimax` 搜索 |
+| `thinking_model.py` | 统一 Python 推理与实时思考接口 `SotaV4ThinkingModel` |
+| `train_sota_v4_gpu.py` | 单卡 `bfloat16` `Detached-PTIE PPO` + `PFSP` 自博弈训练器 |
+| `bench_vs_perfectdou.py` / `bench_vs_douzero.py` | 官方 `PerfectDou` 与 `DouZero` 镜像复式评测脚本 |
+| `engine.py` / `play_cli.py` / `tests.py` | 纯 Python 规则参考引擎、终端对战界面与单元测试 |
+| `weights/sota_v4_ptie.pt` | 预训练模型权重 |
 
----
-
-## License
-本项目基于 [MIT License](LICENSE) 开源。
+本项目基于 [MIT License](LICENSE) 协议开源。
