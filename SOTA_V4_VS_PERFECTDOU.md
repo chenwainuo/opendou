@@ -42,6 +42,10 @@
 
 ![OpenDou Training Win-Rate and Net ADP Curve](assets/win_rate_curve.png)
 
+下图对比了三代系统在训练样本规模上的效率边界，以及架构演进与推理期实时搜索带来的胜率阶跃：
+
+![OpenDou Sample Efficiency and Test-Time Search Scaling](assets/efficiency_and_scaling.png)
+
 ---
 
 ## 3. *PerfectDou* 架构拆解与五大瓶颈
@@ -70,6 +74,10 @@
 - **显式 `Belief Head` 闭环**：预测两名对手逐牌点张数分布并反向注入牌点 Token，增强暗炸与牌权感知。
 - **截断梯度的 `Detached OracleCriticV4`**：独立三方明牌双向 `Rank Transformer` 配合主干 `detach` 与分角色 `GAE` 归一化。
 - **`Model Soup` 轨迹权重平均**：对收敛期多组检查点做权重平均，平滑三人博弈固有的策略环路微幅震荡。
+
+下图完整记录了九千余轮自博弈迭代中 `Detached OracleCriticV4` 误差收敛、逐牌点隐牌预测准确率、地主与农民双角色对阵 *PerfectDou* 胜率爬升以及策略熵与 `PPO KL` 散度轨迹：
+
+![OpenDou Internal RL Training Dynamics Across Iterations](assets/training_dynamics.png)
 
 多组受控消融实验进一步验证了三条关键博弈论教训：
 

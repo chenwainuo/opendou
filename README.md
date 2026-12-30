@@ -27,9 +27,13 @@
 | **DouZero ADP** | `douzero.env.game` | 千局大样本 `0-ply` 纯网络 | **56.5%** | **+0.05** |
 | **DouZero SL** | `douzero.env.game` | 千局大样本 `0-ply` 纯网络 | **69.4%** | **+0.88** |
 
-下图展示了单张 RTX 4090 训练过程中，每隔三百轮迭代对阵官方 *PerfectDou* 与 *DouZero* 的胜率与净得分差演化轨迹：
+下图展示了单张 RTX 4090 自博弈训练过程中，每隔三百轮迭代对阵官方 *PerfectDou* 与 *DouZero* 的胜率及净得分差演化轨迹：
 
 ![OpenDou Training Win-Rate and Net ADP Curve](assets/win_rate_curve.png)
+
+下图进一步对比了三代系统的训练样本效率边界，以及从纯网络直出到多层混合搜索的推理期棋力增益：
+
+![OpenDou Sample Efficiency and Test-Time Search Scaling](assets/efficiency_and_scaling.png)
 
 ---
 
@@ -82,6 +86,10 @@ flowchart LR
 - **中盘 `3-Ply Blueprint Expectimax`**：走满三方完整轮次并以低温非完全信息策略先验加权，避免 `PIMC` 完美信息泄露。
 - **残局多核 `Zobrist-TT Alpha-Beta`**：残局阶段切换至带置换表的 C++17 多核迭代加深求解器精确算杀。
 - **单进程向量化训练引擎**：原生 C++17 批量环境配合 `bfloat16` 单卡训练，完整支持叫地主、抢地主与加倍规则。
+
+下图记录了九千余轮迭代全周期内的解耦 `Oracle Critic` 价值误差、隐牌信念准确率、地主与农民双角色胜率爬升以及 `PPO KL` 收敛稳定性：
+
+![OpenDou Internal RL Training Dynamics Across Iterations](assets/training_dynamics.png)
 
 ---
 
