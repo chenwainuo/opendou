@@ -10,6 +10,8 @@
 - **思考延迟**：纯网络直出不足 3 ms，开启实时残局搜索约 70 至 180 ms
 - **全栈开源**：C++17 引擎、`Detached PTIE` 训练器、多核残局求解器与权重全部公开
 
+![OpenDou Live Endgame Thinking Demo](assets/opendou_demo.svg)
+
 ---
 
 ## 2. 官方基准对决结果
