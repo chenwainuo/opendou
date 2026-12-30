@@ -4,9 +4,9 @@
 
 **OpenDou** 是一个基于 C++17 与 PyTorch 构建的全量开源斗地主强化学习与实时搜索框架，核心指标如下：
 
-- **训练算力**：单张 RTX 4090 训练约 16 GPU-hours
-- **样本效率**：仅需约 2.4 亿 frames，不到 *PerfectDou* 的十分之一
-- **复式胜率**：官方环境对阵 *PerfectDou* 达 **54.2%**，对阵 *DouZero ADP* 达 **55.8%**
+- **训练算力**：单张 RTX 4090 训练约 18 GPU-hours
+- **样本效率**：仅需约 3 亿 frames，不到 *PerfectDou* 的八分之一
+- **复式胜率**：官方环境对阵 *PerfectDou* 达 **56.5%**，对阵 *DouZero ADP* 达 **56.5%–58.0%**
 - **思考延迟**：纯网络直出不足 3 ms，开启实时残局搜索约 70 至 180 ms
 - **全栈开源**：C++17 引擎、`Detached PTIE` 训练器、多核残局求解器与权重全部公开
 
@@ -20,11 +20,12 @@
 
 | 对手官方基线 | 评测环境 | OpenDou 推理模式 | 综合胜率 WP | 净得分差 Net ADP |
 | :--- | :--- | :--- | :---: | :---: |
-| **PerfectDou** | `perfectdou.env.game` | `0-ply` 纯神经网络直出 | **53.0%** | -0.01 |
-| **PerfectDou** | `perfectdou.env.game` | `0-ply` Model Soup 权重平均 | **54.2%** | **+0.04** |
-| **PerfectDou** | `perfectdou.env.game` | **Fast Search 实时搜索** | **54.0%** | **+0.04** |
-| **DouZero ADP** | `douzero.env.game` | `0-ply` 纯神经网络直出 | **55.8%** | **0.00** |
-| **DouZero SL** | `douzero.env.game` | `0-ply` 纯神经网络直出 | **69.2%** | **+0.87** |
+| **PerfectDou** | `perfectdou.env.game` | **`3-Ply + Zobrist-TT` 实时搜索** | **56.5%** | **+0.19** |
+| **PerfectDou** | `perfectdou.env.game` | `0-ply` 纯神经网络直出 | **55.0%** | **+0.15** |
+| **PerfectDou** | `perfectdou.env.game` | 千局大样本 `Fast Search` | **52.1%** | -0.08 |
+| **PerfectDou** | `perfectdou.env.game` | 千局大样本 `0-ply` 纯网络 | **51.9%** | -0.11 |
+| **DouZero ADP** | `douzero.env.game` | 千局大样本 `0-ply` 纯网络 | **56.5%** | **+0.05** |
+| **DouZero SL** | `douzero.env.game` | 千局大样本 `0-ply` 纯网络 | **69.4%** | **+0.88** |
 
 下图展示了单张 RTX 4090 训练过程中，每隔三百轮迭代对阵官方 *PerfectDou* 与 *DouZero* 的胜率与净得分差演化轨迹：
 

@@ -4,9 +4,9 @@
 
 **OpenDou** 针对 *PerfectDou* 与 *DouZero* 的架构短板重新设计了强化学习与搜索栈，核心对比如下：
 
-- **训练算力**：单张 RTX 4090 训练约 16 GPU-hours，取代 880 核 CPU 加 8 GPU 分布式集群
-- **样本效率**：约 2.4 亿训练 frames 完成反超，不到 *PerfectDou* 25 亿 frames 的十分之一
-- **正面胜率**：官方复式环境对阵 *PerfectDou* 达 **54.2%**，对阵 *DouZero ADP* 达 **55.8%**
+- **训练算力**：单张 RTX 4090 训练约 18 GPU-hours，取代 880 核 CPU 加 8 GPU 分布式集群
+- **样本效率**：约 3 亿训练 frames 完成反超，不到 *PerfectDou* 25 亿 frames 的八分之一
+- **正面胜率**：官方复式环境对阵 *PerfectDou* 达 **56.5%**，千局对阵 *DouZero ADP* 达 **56.5%**
 - **思考延迟**：纯网络直出不足 3 ms，开启残局精确搜索单步约 70 至 180 ms
 
 ---
@@ -19,24 +19,24 @@
 | :--- | :--- | :--- | :--- |
 | **发表机构** | ICML 2021 快手 | NeurIPS 2022 网易 / 上交 / CMU | 2026 开源项目 |
 | **核心算法** | Deep Monte-Carlo | Distributed IMPALA-PPO + PTIE | Vectorized bf16 PPO + Detached PTIE + SWA |
-| **训练算力** | 4 GPU + 48 核服务器数天 | 880 核 CPU + 8 GPU 集群 | 单张 RTX 4090 约 16 GPU-hours |
-| **训练样本** | 约 100 亿 frames | 25 亿 frames | 约 2.4 亿 frames |
+| **训练算力** | 4 GPU + 48 核服务器数天 | 880 核 CPU + 8 GPU 集群 | 单张 RTX 4090 约 18 GPU-hours |
+| **训练样本** | 约 100 亿 frames | 25 亿 frames | 约 3 亿 frames |
 | **动作空间** | 全量精确合法动作 | 621 类抽象主牌 + 规则带牌 | 全量 27472 种精确动作 + SetContext |
 | **全局与隐牌** | 无 Critic | 共享主干 Critic + 最小手数奖励 | 显式 Belief Head + 解耦双向 Transformer Critic |
 | **推理期搜索** | 无搜索直出 | 无搜索直出 | 3-Ply Blueprint Expectimax + Zobrist-TT |
 
 在官方未修改的 `GameEnv` 镜像复式发牌评测中，OpenDou 取得了如下战绩：
 
-| OpenDou 版本 | 对手官方基线 | 推理模式 | 综合胜率 WP | 地主胜率 LD | 农民胜率 FM | 净得分差 Net ADP |
+| OpenDou 版本 | 对手官方基线 | 推理模式与样本量 | 综合胜率 WP | 地主胜率 LD | 农民胜率 FM | 净得分差 Net ADP |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
-| `OpenDou v3` | PerfectDou | `0-ply` 纯网络 | 47.0% | 40.0% | 54.0% | -0.40 |
-| `OpenDou v4 Early` | PerfectDou | `CUDA 3-Ply + Zobrist-TT` | **51.2%** | 43.5% | 59.0% | -0.19 |
-| `OpenDou v4 Soup` | PerfectDou | `0-ply` 纯网络 | **54.2%** | 45.0% | **63.5%** | **+0.04** |
-| `OpenDou v4 Soup` | PerfectDou | `CUDA 3-Ply + Zobrist-TT` | **53.0%** | **46.0%** | 60.0% | -0.06 |
-| `OpenDou v4 Iter7500` | PerfectDou | `0-ply` 纯网络 | **53.0%** | **47.0%** | 59.0% | -0.01 |
-| `OpenDou v4 Iter7500` | PerfectDou | `Fast Search` 实时搜索 | **54.0%** | **47.0%** | **61.0%** | **+0.04** |
-| `OpenDou v4 Iter7500` | DouZero ADP | `0-ply` 纯网络 | **55.8%** | **47.7%** | **64.0%** | **0.00** |
-| `OpenDou v4 Iter7500` | DouZero SL | `0-ply` 纯网络 | **69.2%** | **60.7%** | **77.7%** | **+0.87** |
+| `OpenDou v3` | PerfectDou | `0-ply` 四百局复式 | 47.0% | 40.0% | 54.0% | -0.40 |
+| `OpenDou v4 Iter9000` | PerfectDou | `0-ply` 四百局复式 | **52.5%** | 46.0% | 59.0% | -0.04 |
+| `OpenDou v4 Final Soup` | PerfectDou | `0-ply` 四百局复式 | **55.0%** | **49.0%** | **61.0%** | **+0.15** |
+| **`OpenDou v4 Final Soup`** | **PerfectDou** | **`CUDA 3-Ply + Zobrist-TT` 四百局复式** | **56.5%** | **51.0%** | **62.0%** | **+0.19** |
+| `OpenDou v4 Final Soup` | PerfectDou | `0-ply` 一千局复式 | **51.9%** | 43.4% | **60.4%** | -0.11 |
+| `OpenDou v4 Final Soup` | PerfectDou | `Fast Search` 一千局复式 | **52.1%** | 42.8% | **61.4%** | -0.08 |
+| `OpenDou v4 Final Soup` | DouZero ADP | `0-ply` 一千局复式 | **56.5%** | **47.6%** | **65.4%** | **+0.05** |
+| `OpenDou v4 Final Soup` | DouZero SL | `0-ply` 一千局复式 | **69.4%** | **60.0%** | **78.8%** | **+0.88** |
 
 下图展示了单张 RTX 4090 训练过程中每隔三百轮迭代对阵官方基线的胜率与 `Net ADP` 曲线：
 
