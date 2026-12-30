@@ -1,302 +1,509 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="100%" height="100%">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0B1120"/>
-      <stop offset="100%" stop-color="#111827"/>
+      <stop offset="0%" stop-color="#090E1A"/>
+      <stop offset="100%" stop-color="#0F172A"/>
     </linearGradient>
-    <linearGradient id="feltGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#0F2922"/>
-      <stop offset="100%" stop-color="#091C17"/>
-    </linearGradient>
+    <radialGradient id="feltGrad" cx="50%" cy="46%" r="62%">
+      <stop offset="0%" stop-color="#13382E"/>
+      <stop offset="100%" stop-color="#0A1F1A"/>
+    </radialGradient>
     <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#F59E0B"/>
       <stop offset="100%" stop-color="#FBBF24"/>
     </linearGradient>
     <linearGradient id="winBar" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="0%" stop-color="#059669"/>
       <stop offset="100%" stop-color="#34D399"/>
     </linearGradient>
-    <linearGradient id="loseBar" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#EF4444"/>
-      <stop offset="100%" stop-color="#F87171"/>
-    </linearGradient>
+
+    <filter id="cardShadow" x="-15%" y="-12%" width="135%" height="135%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.8" flood-color="#000000" flood-opacity="0.42"/>
+    </filter>
+
+    <!-- Crisp Vector Card Suits (centered at 0,0, ~16x16 unit box) -->
+    <g id="suit-spade">
+      <path d="M 0,-9 C -5,-3 -9,0.5 -9,4.2 C -9,7 -6.8,8.8 -4.2,8.8 C -2.4,8.8 -1.1,7.9 -0.5,6.8 L -2.3,11 L 2.3,11 L 0.5,6.8 C 1.1,7.9 2.4,8.8 4.2,8.8 C 6.8,8.8 9,7 9,4.2 C 9,0.5 5,-3 0,-9 Z"/>
+    </g>
+    <g id="suit-heart">
+      <path d="M 0,9.5 C -4.5,5.2 -9,1.5 -9,-2.8 C -9,-6.2 -6.4,-8.6 -3.5,-8.6 C -1.6,-8.6 -0.4,-7.5 0,-6.1 C 0.4,-7.5 1.6,-8.6 3.5,-8.6 C 6.4,-8.6 9,-6.2 9,-2.8 C 9,1.5 4.5,5.2 0,9.5 Z"/>
+    </g>
+    <g id="suit-diamond">
+      <path d="M 0,-9.5 L 8.2,0 L 0,9.5 L -8.2,0 Z"/>
+    </g>
+    <g id="suit-club">
+      <circle cx="0" cy="-4.2" r="4.1"/>
+      <circle cx="-4.4" cy="1.8" r="4.1"/>
+      <circle cx="4.4" cy="1.8" r="4.1"/>
+      <path d="M -0.8,3.2 L -2.4,10.5 L 2.4,10.5 L 0.8,3.2 Z"/>
+    </g>
+    <g id="suit-crown">
+      <path d="M -10,6 L -8,-5 L -3,1 L 0,-8 L 3,1 L 8,-5 L 10,6 Z"/>
+      <rect x="-9" y="7.2" width="18" height="2.6" rx="1.2"/>
+    </g>
+
     <style>
       .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
 
-      /* 14s Master Timeline Loop */
-      /* Phase 1 (0.5s - 14s): PerfectDou Down plays QQ */
-      .pd-play { animation: pdPlay 14s infinite; }
+      /* 16s Master Storyboard Timeline:
+         0% - 22%: Beat 1 — Opponent leads Q♠ Q♦ & Stage 1 Belief Head lights up
+         22% - 46%: Beat 2 — Stage 2 Role MoE + SetContext compares PASS (28%) vs Split KK (97%)
+         46% - 72%: Beat 3 — Stage 3 Zobrist-TT proves win & OpenDou slams Boss Pair K♠ K♥ (Farmers PASS)
+         72% - 96%: Beat 4 — OpenDou sweeps 5-6-7-8-9 -> Exact Win Proven!
+      */
+
+      /* Top Timeline Step Pills */
+      .step1 { animation: s1Anim 16s infinite; }
+      @keyframes s1Anim {
+        0%, 21%  { opacity: 1; }
+        24%, 100%{ opacity: 0.38; }
+      }
+      .step2 { animation: s2Anim 16s infinite; }
+      @keyframes s2Anim {
+        0%, 20%  { opacity: 0.38; }
+        23%, 46% { opacity: 1; }
+        49%, 100%{ opacity: 0.38; }
+      }
+      .step3 { animation: s3Anim 16s infinite; }
+      @keyframes s3Anim {
+        0%, 45%  { opacity: 0.38; }
+        48%, 72% { opacity: 1; }
+        75%, 100%{ opacity: 0.38; }
+      }
+      .step4 { animation: s4Anim 16s infinite; }
+      @keyframes s4Anim {
+        0%, 71%  { opacity: 0.38; }
+        74%, 96% { opacity: 1; }
+        99%, 100%{ opacity: 0.38; }
+      }
+
+      /* Left Table Animations */
+      .pd-play { animation: pdPlay 16s infinite; }
       @keyframes pdPlay {
-        0%, 4%   { opacity: 0; transform: translate(60px, -25px) scale(0.85); }
-        9%, 56%  { opacity: 1; transform: translate(0px, 0px) scale(1); }
-        61%, 100%{ opacity: 0.18; transform: translate(-18px, -12px) scale(0.9); }
+        0%, 3%   { opacity: 0; transform: translate(275px, 136px) scale(0.88); }
+        8%, 48%  { opacity: 1; transform: translate(242px, 166px) scale(1); }
+        52%, 100%{ opacity: 0; transform: translate(212px, 152px) scale(0.88); }
       }
 
-      /* Phase 2 (1.8s - 6.0s): Belief Radar + Zobrist-TT Scanning */
-      .hud-scan { animation: hudScan 14s infinite; }
-      @keyframes hudScan {
-        0%, 11%  { opacity: 0.25; }
-        16%, 94% { opacity: 1; }
-        98%, 100%{ opacity: 0.25; }
-      }
-
-      .bar-bel1 { animation: barBel1 14s infinite; transform-origin: 604px 128px; }
-      @keyframes barBel1 {
-        0%, 12%  { transform: scaleX(0.05); }
-        22%, 94% { transform: scaleX(1); }
-        100%     { transform: scaleX(0.05); }
-      }
-      .bar-bel2 { animation: barBel2 14s infinite; transform-origin: 604px 158px; }
-      @keyframes barBel2 {
-        0%, 14%  { transform: scaleX(0.05); }
-        25%, 94% { transform: scaleX(1); }
-        100%     { transform: scaleX(0.05); }
-      }
-
-      /* Candidate bars fill during Zobrist-TT exact solve */
-      .bar-c1 { animation: barC1 14s infinite; transform-origin: 604px 250px; }
-      @keyframes barC1 {
-        0%, 20%  { transform: scaleX(0.02); }
-        34%, 94% { transform: scaleX(1); }
-        100%     { transform: scaleX(0.02); }
-      }
-      .bar-c2 { animation: barC2 14s infinite; transform-origin: 604px 294px; }
-      @keyframes barC2 {
-        0%, 20%  { transform: scaleX(0.55); }
-        34%, 94% { transform: scaleX(1); }
-        100%     { transform: scaleX(0.55); }
-      }
-      .win-glow { animation: winGlow 14s infinite; }
-      @keyframes winGlow {
-        0%, 33%  { opacity: 0; }
-        38%, 94% { opacity: 1; }
-        100%     { opacity: 0; }
-      }
-
-      /* Phase 3 (5.6s - 9.0s): OpenDou splits KKK -> slams PAIR KK! */
-      .od-play1 { animation: odPlay1 14s infinite; }
+      .od-play1 { animation: odPlay1 16s infinite; }
       @keyframes odPlay1 {
-        0%, 38%  { opacity: 0; transform: translate(0px, 42px) scale(0.85); }
-        43%, 66% { opacity: 1; transform: translate(0px, 0px) scale(1); }
-        71%, 100%{ opacity: 0; transform: translate(0px, -16px) scale(0.9); }
+        0%, 48%  { opacity: 0; transform: translate(240px, 224px) scale(0.88); }
+        53%, 72% { opacity: 1; transform: translate(240px, 174px) scale(1); }
+        77%, 100%{ opacity: 0; transform: translate(240px, 152px) scale(0.92); }
       }
-      .card-split-k { animation: cardSplitK 14s infinite; }
-      @keyframes cardSplitK {
-        0%, 38%  { opacity: 1; transform: translateY(0px); }
-        43%, 95% { opacity: 0.16; transform: translateY(-10px); }
+
+      .hand-split-k { animation: handSplitK 16s infinite; }
+      @keyframes handSplitK {
+        0%, 48%  { opacity: 1; transform: translate(168px, -5px); }
+        53%, 96% { opacity: 0.18; transform: translate(168px, -16px); }
+        100%     { opacity: 1; transform: translate(168px, -5px); }
+      }
+      /* Wait: individual cards already have translate(x,y), so wrap groups for animation! */
+
+      .grp-split-k { animation: grpSplitK 16s infinite; }
+      @keyframes grpSplitK {
+        0%, 48%  { opacity: 1; transform: translateY(0px); }
+        53%, 96% { opacity: 0.15; transform: translateY(-14px); }
         100%     { opacity: 1; transform: translateY(0px); }
       }
 
-      /* Phase 4 (6.8s - 9.0s): Both PerfectDou Farmers forced to PASS */
-      .pd-pass { animation: pdPass 14s infinite; }
+      .pd-pass { animation: pdPass 16s infinite; }
       @keyframes pdPass {
-        0%, 47%  { opacity: 0; }
-        51%, 67% { opacity: 1; }
-        72%, 100%{ opacity: 0; }
+        0%, 55%  { opacity: 0; }
+        59%, 73% { opacity: 1; }
+        77%, 100%{ opacity: 0; }
       }
 
-      /* Phase 5 (9.8s - 13.5s): OpenDou fires STRAIGHT 5-6-7-8-9 + Proven Win Banner */
-      .od-play2 { animation: odPlay2 14s infinite; }
+      .od-play2 { animation: odPlay2 16s infinite; }
       @keyframes odPlay2 {
-        0%, 69%  { opacity: 0; transform: translate(0px, 42px) scale(0.85); }
-        74%, 95% { opacity: 1; transform: translate(0px, 0px) scale(1); }
+        0%, 73%  { opacity: 0; transform: translate(186px, 224px) scale(0.88); }
+        78%, 96% { opacity: 1; transform: translate(186px, 174px) scale(1); }
         100%     { opacity: 0; }
       }
-      .card-straight { animation: cardStraight 14s infinite; }
-      @keyframes cardStraight {
-        0%, 69%  { opacity: 1; transform: translateY(0px); }
-        74%, 95% { opacity: 0.16; transform: translateY(-10px); }
+
+      .grp-straight { animation: grpStraight 16s infinite; }
+      @keyframes grpStraight {
+        0%, 73%  { opacity: 1; transform: translateY(0px); }
+        78%, 96% { opacity: 0.15; transform: translateY(-14px); }
         100%     { opacity: 1; transform: translateY(0px); }
       }
-      .proven-badge { animation: provenBadge 14s infinite; }
-      @keyframes provenBadge {
-        0%, 72%  { opacity: 0; transform: scale(0.9); }
-        77%, 95% { opacity: 1; transform: scale(1); }
+
+      .win-banner { animation: winBanner 16s infinite; }
+      @keyframes winBanner {
+        0%, 76%  { opacity: 0; }
+        81%, 96% { opacity: 1; }
         100%     { opacity: 0; }
       }
 
-      /* Live Solver Pulse Dot */
-      .pulse { animation: pulseAnim 1.4s infinite; }
-      @keyframes pulseAnim {
-        0%, 100% { opacity: 1; }
-        50%      { opacity: 0.35; }
+      /* Right Pipeline Stage Highlights */
+      .stage1-box { animation: st1Box 16s infinite; }
+      @keyframes st1Box {
+        0%, 8%   { opacity: 0.45; }
+        12%, 96% { opacity: 1; }
+        100%     { opacity: 0.45; }
+      }
+      .stage2-box { animation: st2Box 16s infinite; }
+      @keyframes st2Box {
+        0%, 22%  { opacity: 0.35; }
+        27%, 96% { opacity: 1; }
+        100%     { opacity: 0.35; }
+      }
+      .stage3-box { animation: st3Box 16s infinite; }
+      @keyframes st3Box {
+        0%, 44%  { opacity: 0.35; }
+        49%, 96% { opacity: 1; }
+        100%     { opacity: 0.35; }
+      }
+
+      .bar-win { animation: barWin 16s infinite; transform-origin: 726px 276px; }
+      @keyframes barWin {
+        0%, 25%  { transform: scaleX(0.05); }
+        36%, 96% { transform: scaleX(1); }
+        100%     { transform: scaleX(0.05); }
       }
     </style>
   </defs>
 
-  <!-- Outer Frame -->
-  <rect width="960" height="440" rx="14" fill="url(#bgGrad)" stroke="#1E293B" stroke-width="2"/>
+  <!-- Outer Canvas -->
+  <rect width="960" height="500" rx="16" fill="url(#bgGrad)" stroke="#1E293B" stroke-width="2"/>
 
-  <!-- Top Header Bar -->
-  <rect x="16" y="14" width="928" height="36" rx="8" fill="#1E293B" opacity="0.75"/>
-  <circle cx="34" cy="32" r="5" fill="#10B981" class="pulse"/>
-  <text x="48" y="37" class="font" font-size="13" font-weight="700" fill="#F8FAFC">OpenDou Live Endgame Replay — Belief Head + 4MB Zobrist-TT Exact Solver vs Official PerfectDou</text>
-  <text x="928" y="37" text-anchor="end" class="mono" font-size="11.5" fill="#94A3B8">26 Cards Left | Duplicate Mirror Match</text>
+  <!-- ================= TOP STORYBOARD BAR ================= -->
+  <rect x="16" y="14" width="928" height="40" rx="10" fill="#1E293B" opacity="0.72"/>
+  <text x="32" y="39" class="font" font-size="13.5" font-weight="800" fill="#F8FAFC">OpenDou Decision Cutscene</text>
 
-  <!-- ================= LEFT PANEL: GAME TABLE ================= -->
-  <rect x="16" y="62" width="556" height="362" rx="12" fill="url(#feltGrad)" stroke="#1E3A34" stroke-width="1.5"/>
+  <!-- 4 Clean Beat Pills -->
+  <g transform="translate(248, 22)" class="step1">
+    <rect width="154" height="24" rx="12" fill="#1D4ED8"/>
+    <text x="77" y="16" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#EFF6FF">1. Enemy Leads Q♠Q♦</text>
+  </g>
+  <g transform="translate(412, 22)" class="step2">
+    <rect width="166" height="24" rx="12" fill="#0369A1"/>
+    <text x="83" y="16" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#F0F9FF">2. Belief + MoE Score</text>
+  </g>
+  <g transform="translate(588, 22)" class="step3">
+    <rect width="166" height="24" rx="12" fill="#047857"/>
+    <text x="83" y="16" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#ECFDF5">3. Search Splits K♠K♥</text>
+  </g>
+  <g transform="translate(764, 22)" class="step4">
+    <rect width="166" height="24" rx="12" fill="#B45309"/>
+    <text x="83" y="16" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#FFFBEB">4. Straight Sweep Win</text>
+  </g>
 
-  <!-- Seat Top-Left: PerfectDou (Landlord Up) -->
-  <g transform="translate(30, 76)">
-    <rect width="168" height="54" rx="8" fill="#0F172A" opacity="0.88" stroke="#334155" stroke-width="1"/>
-    <text x="12" y="21" class="font" font-size="12" font-weight="700" fill="#CBD5E1">PerfectDou (Up)</text>
-    <text x="12" y="40" class="mono" font-size="11" fill="#64748B">Farmer | 8 Cards Left</text>
+  <!-- ================= LEFT PANEL: CLEAN 3-PLAYER TABLE (546px) ================= -->
+  <rect x="16" y="66" width="544" height="418" rx="14" fill="url(#feltGrad)" stroke="#1F453B" stroke-width="1.5"/>
+
+  <!-- Subtle Inner Table Ring -->
+  <rect x="34" y="84" width="508" height="382" rx="10" fill="none" stroke="#285E4F" stroke-width="1" stroke-dasharray="4 4" opacity="0.45"/>
+
+  <!-- Opponent Top-Left: PerfectDou (Up) -->
+  <g transform="translate(32, 80)">
+    <rect width="172" height="76" rx="10" fill="#0F172A" opacity="0.90" stroke="#334155" stroke-width="1.2"/>
+    <text x="12" y="21" class="font" font-size="12" font-weight="700" fill="#E2E8F0">PerfectDou (Up)</text>
+    <text x="12" y="36" class="mono" font-size="10.5" fill="#94A3B8">Farmer · 8 Cards</text>
+    <g transform="translate(12,42)">
+  <rect x="0" y="0" width="18" height="26" rx="3" fill="#1E3A8A" stroke="#93C5FD" stroke-width="1"/>
+  <rect x="2.5" y="2.5" width="13" height="21" rx="1.5" fill="none" stroke="#60A5FA" stroke-width="0.6" opacity="0.55"/>
+  <rect x="7" y="0" width="18" height="26" rx="3" fill="#1E3A8A" stroke="#93C5FD" stroke-width="1"/>
+  <rect x="9.5" y="2.5" width="13" height="21" rx="1.5" fill="none" stroke="#60A5FA" stroke-width="0.6" opacity="0.55"/>
+  <rect x="14" y="0" width="18" height="26" rx="3" fill="#1E3A8A" stroke="#93C5FD" stroke-width="1"/>
+  <rect x="16.5" y="2.5" width="13" height="21" rx="1.5" fill="none" stroke="#60A5FA" stroke-width="0.6" opacity="0.55"/>
+  <rect x="21" y="0" width="18" height="26" rx="3" fill="#1E3A8A" stroke="#93C5FD" stroke-width="1"/>
+  <rect x="23.5" y="2.5" width="13" height="21" rx="1.5" fill="none" stroke="#60A5FA" stroke-width="0.6" opacity="0.55"/>
+  <rect x="28" y="0" width="18" height="26" rx="3" fill="#1E3A8A" stroke="#93C5FD" stroke-width="1"/>
+  <rect x="30.5" y="2.5" width="13" height="21" rx="1.5" fill="none" stroke="#60A5FA" stroke-width="0.6" opacity="0.55"/>
+  <rect x="35" y="0" width="18" height="26" rx="3" fill="#1E3A8A" stroke="#93C5FD" stroke-width="1"/>
+  <rect x="37.5" y="2.5" width="13" height="21" rx="1.5" fill="none" stroke="#60A5FA" stroke-width="0.6" opacity="0.55"/>
+  <rect x="42" y="0" width="18" height="26" rx="3" fill="#1E3A8A" stroke="#93C5FD" stroke-width="1"/>
+  <rect x="44.5" y="2.5" width="13" height="21" rx="1.5" fill="none" stroke="#60A5FA" stroke-width="0.6" opacity="0.55"/>
+</g>
     <g class="pd-pass">
-      <rect x="114" y="15" width="44" height="22" rx="4" fill="#334155"/>
-      <text x="136" y="30" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#E2E8F0">PASS</text>
+      <rect x="112" y="44" width="48" height="22" rx="5" fill="#334155" stroke="#64748B" stroke-width="1"/>
+      <text x="136" y="59" text-anchor="middle" class="mono" font-size="10.5" font-weight="800" fill="#F8FAFC">PASS</text>
     </g>
   </g>
 
-  <!-- Seat Top-Right: PerfectDou (Landlord Down) -->
-  <g transform="translate(390, 76)">
-    <rect width="168" height="54" rx="8" fill="#0F172A" opacity="0.88" stroke="#3B82F6" stroke-width="1"/>
+  <!-- Opponent Top-Right: PerfectDou (Down) -->
+  <g transform="translate(372, 80)">
+    <rect width="172" height="76" rx="10" fill="#0F172A" opacity="0.90" stroke="#3B82F6" stroke-width="1.2"/>
     <text x="12" y="21" class="font" font-size="12" font-weight="700" fill="#93C5FD">PerfectDou (Down)</text>
-    <text x="12" y="40" class="mono" font-size="11" fill="#64748B">Farmer | 7 Cards Left</text>
+    <text x="12" y="36" class="mono" font-size="10.5" fill="#94A3B8">Farmer · 7 Cards</text>
+    <g transform="translate(12,42)">
+  <rect x="0" y="0" width="18" height="26" rx="3" fill="#1E3A8A" stroke="#93C5FD" stroke-width="1"/>
+  <rect x="2.5" y="2.5" width="13" height="21" rx="1.5" fill="none" stroke="#60A5FA" stroke-width="0.6" opacity="0.55"/>
+  <rect x="7" y="0" width="18" height="26" rx="3" fill="#1E3A8A" stroke="#93C5FD" stroke-width="1"/>
+  <rect x="9.5" y="2.5" width="13" height="21" rx="1.5" fill="none" stroke="#60A5FA" stroke-width="0.6" opacity="0.55"/>
+  <rect x="14" y="0" width="18" height="26" rx="3" fill="#1E3A8A" stroke="#93C5FD" stroke-width="1"/>
+  <rect x="16.5" y="2.5" width="13" height="21" rx="1.5" fill="none" stroke="#60A5FA" stroke-width="0.6" opacity="0.55"/>
+  <rect x="21" y="0" width="18" height="26" rx="3" fill="#1E3A8A" stroke="#93C5FD" stroke-width="1"/>
+  <rect x="23.5" y="2.5" width="13" height="21" rx="1.5" fill="none" stroke="#60A5FA" stroke-width="0.6" opacity="0.55"/>
+  <rect x="28" y="0" width="18" height="26" rx="3" fill="#1E3A8A" stroke="#93C5FD" stroke-width="1"/>
+  <rect x="30.5" y="2.5" width="13" height="21" rx="1.5" fill="none" stroke="#60A5FA" stroke-width="0.6" opacity="0.55"/>
+  <rect x="35" y="0" width="18" height="26" rx="3" fill="#1E3A8A" stroke="#93C5FD" stroke-width="1"/>
+  <rect x="37.5" y="2.5" width="13" height="21" rx="1.5" fill="none" stroke="#60A5FA" stroke-width="0.6" opacity="0.55"/>
+</g>
     <g class="pd-pass">
-      <rect x="114" y="15" width="44" height="22" rx="4" fill="#334155"/>
-      <text x="136" y="30" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#E2E8F0">PASS</text>
+      <rect x="112" y="44" width="48" height="22" rx="5" fill="#334155" stroke="#64748B" stroke-width="1"/>
+      <text x="136" y="59" text-anchor="middle" class="mono" font-size="10.5" font-weight="800" fill="#F8FAFC">PASS</text>
     </g>
   </g>
 
-  <!-- Center Felt Table Action Zone -->
-  <!-- 1) PerfectDou Down leads PAIR: Q Q -->
-  <g class="pd-play" transform="translate(310, 152)">
-    <text x="36" y="-8" text-anchor="middle" class="mono" font-size="10.5" fill="#93C5FD">PerfectDou Leads</text>
-    <rect x="0" y="0" width="34" height="48" rx="5" fill="#F8FAFC" stroke="#94A3B8"/>
-    <text x="17" y="22" text-anchor="middle" class="font" font-size="15" font-weight="800" fill="#1E293B">Q</text>
-    <text x="17" y="39" text-anchor="middle" class="font" font-size="13" fill="#1E293B">♠</text>
-    <rect x="38" y="0" width="34" height="48" rx="5" fill="#F8FAFC" stroke="#94A3B8"/>
-    <text x="55" y="22" text-anchor="middle" class="font" font-size="15" font-weight="800" fill="#DC2626">Q</text>
-    <text x="55" y="39" text-anchor="middle" class="font" font-size="13" fill="#DC2626">♦</text>
-  </g>
-
-  <!-- 2) OpenDou splits KKK -> slams Boss PAIR: K K! -->
-  <g class="od-play1" transform="translate(232, 186)">
-    <rect x="-14" y="-24" width="102" height="18" rx="4" fill="#065F46"/>
-    <text x="37" y="-11" text-anchor="middle" class="font" font-size="10.5" font-weight="700" fill="#A7F3D0">拆三条K 夺取绝对牌权!</text>
-    <rect x="0" y="0" width="36" height="50" rx="5" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
-    <text x="18" y="23" text-anchor="middle" class="font" font-size="16" font-weight="800" fill="#1E293B">K</text>
-    <text x="18" y="41" text-anchor="middle" class="font" font-size="13" fill="#1E293B">♠</text>
-    <rect x="40" y="0" width="36" height="50" rx="5" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
-    <text x="58" y="23" text-anchor="middle" class="font" font-size="16" font-weight="800" fill="#DC2626">K</text>
-    <text x="58" y="41" text-anchor="middle" class="font" font-size="13" fill="#DC2626">♥</text>
-  </g>
-
-  <!-- 3) OpenDou fires STRAIGHT 5-6-7-8-9 -> Forced Win with RJ + 2! -->
-  <g class="od-play2" transform="translate(182, 182)">
-    <rect x="10" y="-24" width="184" height="18" rx="4" fill="#92400E"/>
-    <text x="102" y="-11" text-anchor="middle" class="font" font-size="10.5" font-weight="700" fill="#FEF3C7">连发顺子 56789 → 大王+单2 必胜清场!</text>
+  <!-- Center Table Action 1: PerfectDou Leads Q♠ Q♦ -->
+  <g class="pd-play">
+    <rect x="-4" y="-25" width="100" height="19" rx="5" fill="#1E3A8A" opacity="0.92"/>
+    <text x="46" y="-12" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#BFDBFE">Enemy Leads</text>
     <g transform="translate(0,0)">
-      <rect x="0"   y="0" width="34" height="50" rx="5" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
-      <text x="17"  y="30" text-anchor="middle" class="font" font-size="16" font-weight="800" fill="#1E293B">5</text>
-      <rect x="38"  y="0" width="34" height="50" rx="5" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
-      <text x="55"  y="30" text-anchor="middle" class="font" font-size="16" font-weight="800" fill="#DC2626">6</text>
-      <rect x="76"  y="0" width="34" height="50" rx="5" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
-      <text x="93"  y="30" text-anchor="middle" class="font" font-size="16" font-weight="800" fill="#1E293B">7</text>
-      <rect x="114" y="0" width="34" height="50" rx="5" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
-      <text x="131" y="30" text-anchor="middle" class="font" font-size="16" font-weight="800" fill="#DC2626">8</text>
-      <rect x="152" y="0" width="34" height="50" rx="5" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
-      <text x="169" y="30" text-anchor="middle" class="font" font-size="16" font-weight="800" fill="#1E293B">9</text>
-    </g>
+  <rect width="52" height="76" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="3.5" y="3.5" width="45" height="69" rx="5.5" fill="none" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="11.5" y="18.5" text-anchor="middle" class="font" font-size="15.5" font-weight="900" fill="#0F172A">Q</text>
+  <use href="#suit-spade" transform="translate(11.5, 29) scale(0.52)" fill="#0F172A"/>
+  <use href="#suit-spade" transform="translate(29.0, 46.0) scale(1.32)" fill="#0F172A" opacity="0.88"/>
+</g>
+<g transform="translate(40,0)">
+  <rect width="52" height="76" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="3.5" y="3.5" width="45" height="69" rx="5.5" fill="none" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="11.5" y="18.5" text-anchor="middle" class="font" font-size="15.5" font-weight="900" fill="#DC2626">Q</text>
+  <use href="#suit-diamond" transform="translate(11.5, 29) scale(0.52)" fill="#DC2626"/>
+  <use href="#suit-diamond" transform="translate(29.0, 46.0) scale(1.32)" fill="#DC2626" opacity="0.88"/>
+</g>
   </g>
 
-  <!-- Proven Exact Win Stamp -->
-  <g class="proven-badge" transform="translate(294, 260)">
-    <rect x="-112" y="-15" width="224" height="28" rx="14" fill="#064E3B" stroke="#10B981" stroke-width="1.5"/>
-    <text x="0" y="3" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#6EE7B7">ZOBRIST-TT EXACT WIN PROVEN</text>
+  <!-- Center Table Action 2: OpenDou Splits KKK -> Slams K♠ K♥ -->
+  <g class="od-play1">
+    <rect x="-18" y="-27" width="132" height="21" rx="6" fill="#065F46" stroke="#10B981" stroke-width="1"/>
+    <text x="48" y="-13" text-anchor="middle" class="font" font-size="10.5" font-weight="800" fill="#ECFDF5">Split KKK → Boss Pair!</text>
+    <g transform="translate(0,0)">
+  <rect width="54" height="78" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.2" filter="url(#cardShadow)"/>
+  <rect x="3.5" y="3.5" width="47" height="71" rx="5.5" fill="none" stroke="#FDE68A" stroke-width="1"/>
+  <text x="11.5" y="18.5" text-anchor="middle" class="font" font-size="15.5" font-weight="900" fill="#0F172A">K</text>
+  <use href="#suit-spade" transform="translate(11.5, 29) scale(0.52)" fill="#0F172A"/>
+  <use href="#suit-spade" transform="translate(30.0, 47.0) scale(1.32)" fill="#0F172A" opacity="0.88"/>
+</g>
+<g transform="translate(42,0)">
+  <rect width="54" height="78" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.2" filter="url(#cardShadow)"/>
+  <rect x="3.5" y="3.5" width="47" height="71" rx="5.5" fill="none" stroke="#FDE68A" stroke-width="1"/>
+  <text x="11.5" y="18.5" text-anchor="middle" class="font" font-size="15.5" font-weight="900" fill="#DC2626">K</text>
+  <use href="#suit-heart" transform="translate(11.5, 29) scale(0.52)" fill="#DC2626"/>
+  <use href="#suit-heart" transform="translate(30.0, 47.0) scale(1.32)" fill="#DC2626" opacity="0.88"/>
+</g>
   </g>
 
-  <!-- Bottom Seat: OpenDou (Landlord, 11 Cards) -->
-  <g transform="translate(32, 300)">
-    <rect x="0" y="-10" width="174" height="22" rx="5" fill="url(#goldGrad)"/>
-    <text x="87" y="5" text-anchor="middle" class="font" font-size="11.5" font-weight="800" fill="#0F172A">OpenDou (Landlord)</text>
+  <!-- Center Table Action 3: OpenDou Sweeps 5-6-7-8-9 -->
+  <g class="od-play2">
+    <rect x="16" y="-27" width="172" height="21" rx="6" fill="#92400E" stroke="#F59E0B" stroke-width="1"/>
+    <text x="102" y="-13" text-anchor="middle" class="font" font-size="10.5" font-weight="800" fill="#FEF3C7">Straight 5-9 → RJ + 2 Win!</text>
+    <g transform="translate(0,0)">
+  <rect width="52" height="76" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.2" filter="url(#cardShadow)"/>
+  <rect x="3.5" y="3.5" width="45" height="69" rx="5.5" fill="none" stroke="#FDE68A" stroke-width="1"/>
+  <text x="11.5" y="18.5" text-anchor="middle" class="font" font-size="15.5" font-weight="900" fill="#0F172A">5</text>
+  <use href="#suit-spade" transform="translate(11.5, 29) scale(0.52)" fill="#0F172A"/>
+  <use href="#suit-spade" transform="translate(29.0, 46.0) scale(1.32)" fill="#0F172A" opacity="0.88"/>
+</g>
+<g transform="translate(38,0)">
+  <rect width="52" height="76" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.2" filter="url(#cardShadow)"/>
+  <rect x="3.5" y="3.5" width="45" height="69" rx="5.5" fill="none" stroke="#FDE68A" stroke-width="1"/>
+  <text x="11.5" y="18.5" text-anchor="middle" class="font" font-size="15.5" font-weight="900" fill="#DC2626">6</text>
+  <use href="#suit-heart" transform="translate(11.5, 29) scale(0.52)" fill="#DC2626"/>
+  <use href="#suit-heart" transform="translate(29.0, 46.0) scale(1.32)" fill="#DC2626" opacity="0.88"/>
+</g>
+<g transform="translate(76,0)">
+  <rect width="52" height="76" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.2" filter="url(#cardShadow)"/>
+  <rect x="3.5" y="3.5" width="45" height="69" rx="5.5" fill="none" stroke="#FDE68A" stroke-width="1"/>
+  <text x="11.5" y="18.5" text-anchor="middle" class="font" font-size="15.5" font-weight="900" fill="#0F172A">7</text>
+  <use href="#suit-club" transform="translate(11.5, 29) scale(0.52)" fill="#0F172A"/>
+  <use href="#suit-club" transform="translate(29.0, 46.0) scale(1.32)" fill="#0F172A" opacity="0.88"/>
+</g>
+<g transform="translate(114,0)">
+  <rect width="52" height="76" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.2" filter="url(#cardShadow)"/>
+  <rect x="3.5" y="3.5" width="45" height="69" rx="5.5" fill="none" stroke="#FDE68A" stroke-width="1"/>
+  <text x="11.5" y="18.5" text-anchor="middle" class="font" font-size="15.5" font-weight="900" fill="#DC2626">8</text>
+  <use href="#suit-diamond" transform="translate(11.5, 29) scale(0.52)" fill="#DC2626"/>
+  <use href="#suit-diamond" transform="translate(29.0, 46.0) scale(1.32)" fill="#DC2626" opacity="0.88"/>
+</g>
+<g transform="translate(152,0)">
+  <rect width="52" height="76" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.2" filter="url(#cardShadow)"/>
+  <rect x="3.5" y="3.5" width="45" height="69" rx="5.5" fill="none" stroke="#FDE68A" stroke-width="1"/>
+  <text x="11.5" y="18.5" text-anchor="middle" class="font" font-size="15.5" font-weight="900" fill="#0F172A">9</text>
+  <use href="#suit-spade" transform="translate(11.5, 29) scale(0.52)" fill="#0F172A"/>
+  <use href="#suit-spade" transform="translate(29.0, 46.0) scale(1.32)" fill="#0F172A" opacity="0.88"/>
+</g>
+  </g>
 
-    <!-- 11 Hand Cards: RJ, 2, A, K, [K, K], [9, 8, 7, 6, 5] -->
-    <g transform="translate(0, 22)">
-      <!-- RJ -->
-      <rect x="0" y="0" width="38" height="56" rx="5" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5"/>
-      <text x="19" y="24" text-anchor="middle" class="font" font-size="12" font-weight="800" fill="#DC2626">大王</text>
-      <text x="19" y="44" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#DC2626">RJ</text>
-      <!-- 2 -->
-      <rect x="44" y="0" width="36" height="56" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
-      <text x="62" y="34" text-anchor="middle" class="font" font-size="17" font-weight="800" fill="#DC2626">2</text>
-      <!-- A -->
-      <rect x="86" y="0" width="36" height="56" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
-      <text x="104" y="34" text-anchor="middle" class="font" font-size="17" font-weight="800" fill="#1E293B">A</text>
-      <!-- Remaining single K -->
-      <rect x="128" y="0" width="36" height="56" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
-      <text x="146" y="34" text-anchor="middle" class="font" font-size="17" font-weight="800" fill="#DC2626">K</text>
+  <!-- Proven Exact Win Badge on Table -->
+  <g class="win-banner" transform="translate(288, 282)">
+    <rect x="-116" y="-14" width="232" height="26" rx="13" fill="#064E3B" stroke="#34D399" stroke-width="1.4"/>
+    <text x="0" y="3" text-anchor="middle" class="mono" font-size="11" font-weight="800" fill="#A7F3D0">EXACT ENDGAME WIN · 97.2% WP</text>
+  </g>
 
-      <!-- Two Ks that split out as PAIR: KK -->
-      <g class="card-split-k">
-        <rect x="170" y="0" width="36" height="56" rx="5" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
-        <text x="188" y="34" text-anchor="middle" class="font" font-size="17" font-weight="800" fill="#1E293B">K</text>
-        <rect x="212" y="0" width="36" height="56" rx="5" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
-        <text x="230" y="34" text-anchor="middle" class="font" font-size="17" font-weight="800" fill="#DC2626">K</text>
+  <!-- Bottom Hero Seat: OpenDou (Landlord) + Crisp 11-Card Fanned Hand -->
+  <g transform="translate(40, 326)">
+    <rect x="0" y="0" width="166" height="24" rx="6" fill="url(#goldGrad)"/>
+    <text x="83" y="16" text-anchor="middle" class="font" font-size="11.5" font-weight="900" fill="#0F172A">OpenDou (Landlord)</text>
+    <text x="180" y="16" class="mono" font-size="10.5" fill="#A7F3D0">Gold cards = Search-selected split</text>
+
+    <!-- 11 Fanned Playing Cards grouped cleanly by animation role -->
+    <g transform="translate(4, 38)">
+      <!-- Static high cards: RJ, 2♥, A♠, K♣ -->
+      <g transform="translate(0,0)">
+  <rect width="52" height="76" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="3.5" y="3.5" width="45" height="69" rx="5.5" fill="none" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="10" y="17" text-anchor="middle" class="font" font-size="11" font-weight="900" fill="#DC2626">R</text>
+  <text x="10" y="28" text-anchor="middle" class="font" font-size="10" font-weight="900" fill="#DC2626">J</text>
+  <use href="#suit-crown" transform="translate(26.0, 41.0) scale(1.25)" fill="#DC2626" opacity="0.92"/>
+  <text x="26.0" y="67" text-anchor="middle" class="mono" font-size="8.5" font-weight="800" fill="#DC2626">JOKER</text>
+</g>
+      <g transform="translate(40,0)">
+  <rect width="52" height="76" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="3.5" y="3.5" width="45" height="69" rx="5.5" fill="none" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="11.5" y="18.5" text-anchor="middle" class="font" font-size="15.5" font-weight="900" fill="#DC2626">2</text>
+  <use href="#suit-heart" transform="translate(11.5, 29) scale(0.52)" fill="#DC2626"/>
+  <use href="#suit-heart" transform="translate(29.0, 46.0) scale(1.32)" fill="#DC2626" opacity="0.88"/>
+</g>
+      <g transform="translate(80,0)">
+  <rect width="52" height="76" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="3.5" y="3.5" width="45" height="69" rx="5.5" fill="none" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="11.5" y="18.5" text-anchor="middle" class="font" font-size="15.5" font-weight="900" fill="#0F172A">A</text>
+  <use href="#suit-spade" transform="translate(11.5, 29) scale(0.52)" fill="#0F172A"/>
+  <use href="#suit-spade" transform="translate(29.0, 46.0) scale(1.32)" fill="#0F172A" opacity="0.88"/>
+</g>
+      <g transform="translate(120,0)">
+  <rect width="52" height="76" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="3.5" y="3.5" width="45" height="69" rx="5.5" fill="none" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="11.5" y="18.5" text-anchor="middle" class="font" font-size="15.5" font-weight="900" fill="#0F172A">K</text>
+  <use href="#suit-club" transform="translate(11.5, 29) scale(0.52)" fill="#0F172A"/>
+  <use href="#suit-club" transform="translate(29.0, 46.0) scale(1.32)" fill="#0F172A" opacity="0.88"/>
+</g>
+
+      <!-- Split Pair K♠ K♥ -->
+      <g class="grp-split-k">
+        <g transform="translate(168,-6)">
+  <rect width="52" height="76" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.2" filter="url(#cardShadow)"/>
+  <rect x="3.5" y="3.5" width="45" height="69" rx="5.5" fill="none" stroke="#FDE68A" stroke-width="1"/>
+  <text x="11.5" y="18.5" text-anchor="middle" class="font" font-size="15.5" font-weight="900" fill="#0F172A">K</text>
+  <use href="#suit-spade" transform="translate(11.5, 29) scale(0.52)" fill="#0F172A"/>
+  <use href="#suit-spade" transform="translate(29.0, 46.0) scale(1.32)" fill="#0F172A" opacity="0.88"/>
+</g>
+        <g transform="translate(208,-6)">
+  <rect width="52" height="76" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.2" filter="url(#cardShadow)"/>
+  <rect x="3.5" y="3.5" width="45" height="69" rx="5.5" fill="none" stroke="#FDE68A" stroke-width="1"/>
+  <text x="11.5" y="18.5" text-anchor="middle" class="font" font-size="15.5" font-weight="900" fill="#DC2626">K</text>
+  <use href="#suit-heart" transform="translate(11.5, 29) scale(0.52)" fill="#DC2626"/>
+  <use href="#suit-heart" transform="translate(29.0, 46.0) scale(1.32)" fill="#DC2626" opacity="0.88"/>
+</g>
       </g>
 
-      <!-- Straight 9-8-7-6-5 -->
-      <g class="card-straight">
-        <rect x="260" y="0" width="36" height="56" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
-        <text x="278" y="34" text-anchor="middle" class="font" font-size="17" font-weight="800" fill="#1E293B">9</text>
-        <rect x="302" y="0" width="36" height="56" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
-        <text x="320" y="34" text-anchor="middle" class="font" font-size="17" font-weight="800" fill="#DC2626">8</text>
-        <rect x="344" y="0" width="36" height="56" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
-        <text x="362" y="34" text-anchor="middle" class="font" font-size="17" font-weight="800" fill="#1E293B">7</text>
-        <rect x="386" y="0" width="36" height="56" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
-        <text x="404" y="34" text-anchor="middle" class="font" font-size="17" font-weight="800" fill="#DC2626">6</text>
-        <rect x="428" y="0" width="36" height="56" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
-        <text x="446" y="34" text-anchor="middle" class="font" font-size="17" font-weight="800" fill="#1E293B">5</text>
+      <!-- Straight 9♠ 8♦ 7♣ 6♥ 5♠ -->
+      <g class="grp-straight">
+        <g transform="translate(256,0)">
+  <rect width="52" height="76" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="3.5" y="3.5" width="45" height="69" rx="5.5" fill="none" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="11.5" y="18.5" text-anchor="middle" class="font" font-size="15.5" font-weight="900" fill="#0F172A">9</text>
+  <use href="#suit-spade" transform="translate(11.5, 29) scale(0.52)" fill="#0F172A"/>
+  <use href="#suit-spade" transform="translate(29.0, 46.0) scale(1.32)" fill="#0F172A" opacity="0.88"/>
+</g>
+        <g transform="translate(296,0)">
+  <rect width="52" height="76" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="3.5" y="3.5" width="45" height="69" rx="5.5" fill="none" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="11.5" y="18.5" text-anchor="middle" class="font" font-size="15.5" font-weight="900" fill="#DC2626">8</text>
+  <use href="#suit-diamond" transform="translate(11.5, 29) scale(0.52)" fill="#DC2626"/>
+  <use href="#suit-diamond" transform="translate(29.0, 46.0) scale(1.32)" fill="#DC2626" opacity="0.88"/>
+</g>
+        <g transform="translate(336,0)">
+  <rect width="52" height="76" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="3.5" y="3.5" width="45" height="69" rx="5.5" fill="none" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="11.5" y="18.5" text-anchor="middle" class="font" font-size="15.5" font-weight="900" fill="#0F172A">7</text>
+  <use href="#suit-club" transform="translate(11.5, 29) scale(0.52)" fill="#0F172A"/>
+  <use href="#suit-club" transform="translate(29.0, 46.0) scale(1.32)" fill="#0F172A" opacity="0.88"/>
+</g>
+        <g transform="translate(376,0)">
+  <rect width="52" height="76" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="3.5" y="3.5" width="45" height="69" rx="5.5" fill="none" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="11.5" y="18.5" text-anchor="middle" class="font" font-size="15.5" font-weight="900" fill="#DC2626">6</text>
+  <use href="#suit-heart" transform="translate(11.5, 29) scale(0.52)" fill="#DC2626"/>
+  <use href="#suit-heart" transform="translate(29.0, 46.0) scale(1.32)" fill="#DC2626" opacity="0.88"/>
+</g>
+        <g transform="translate(416,0)">
+  <rect width="52" height="76" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="3.5" y="3.5" width="45" height="69" rx="5.5" fill="none" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="11.5" y="18.5" text-anchor="middle" class="font" font-size="15.5" font-weight="900" fill="#0F172A">5</text>
+  <use href="#suit-spade" transform="translate(11.5, 29) scale(0.52)" fill="#0F172A"/>
+  <use href="#suit-spade" transform="translate(29.0, 46.0) scale(1.32)" fill="#0F172A" opacity="0.88"/>
+</g>
       </g>
     </g>
   </g>
 
-  <!-- ================= RIGHT PANEL: AI THINKING HUD ================= -->
-  <rect x="586" y="62" width="358" height="362" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <!-- ================= RIGHT PANEL: 3-STAGE MODEL ARCHITECTURE (372px) ================= -->
+  <rect x="572" y="66" width="372" height="418" rx="14" fill="#0B1324" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="592" y="93" class="font" font-size="13" font-weight="800" fill="#F8FAFC">How OpenDou Thinks</text>
+  <text x="926" y="93" text-anchor="end" class="mono" font-size="10.5" fill="#94A3B8">3-Stage Pipeline · 118 ms</text>
 
-  <g class="hud-scan">
-    <!-- Section A: Belief Head -->
-    <text x="604" y="88" class="font" font-size="12.5" font-weight="700" fill="#38BDF8">1. Hidden-Card Belief Head</text>
-    <text x="926" y="88" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">36 Worlds Sampled</text>
+  <!-- STAGE 1: Explicit Belief Head -->
+  <g class="stage1-box">
+    <rect x="588" y="106" width="340" height="102" rx="10" fill="#111C33" stroke="#0284C7" stroke-width="1.4"/>
+    <rect x="602" y="118" width="58" height="18" rx="4" fill="#0369A1"/>
+    <text x="631" y="131" text-anchor="middle" class="mono" font-size="9.5" font-weight="800" fill="#E0F2FE">STAGE 1</text>
+    <text x="668" y="131" class="font" font-size="12.5" font-weight="800" fill="#38BDF8">Hidden-Card Belief Head</text>
+    <text x="602" y="152" class="font" font-size="11" fill="#CBD5E1">Predicts unseen opponent hands → samples 36 worlds</text>
 
-    <text x="604" y="116" class="font" font-size="11" fill="#CBD5E1">未出对2 概率极低 → 对K 即为全场最大对子</text>
-    <rect x="604" y="124" width="322" height="10" rx="5" fill="#1E293B"/>
-    <rect x="604" y="124" width="298" height="10" rx="5" fill="#0EA5E9" class="bar-bel1"/>
-    <text x="926" y="116" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="#38BDF8">96% Split 1-1</text>
+    <!-- 2 Clean Visual Chips -->
+    <rect x="602" y="165" width="144" height="30" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+    <text x="674" y="184" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#94A3B8">Enemy Pair 2: 4%</text>
 
-    <text x="604" y="150" class="font" font-size="11" fill="#CBD5E1">未出小王归属推断 → 锁定下家单牌拦截上限</text>
-    <rect x="604" y="158" width="322" height="10" rx="5" fill="#1E293B"/>
-    <rect x="604" y="158" width="268" height="10" rx="5" fill="#6366F1" class="bar-bel2"/>
-    <text x="926" y="150" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="#818CF8">84% Down</text>
+    <rect x="756" y="165" width="158" height="30" rx="6" fill="#082F49" stroke="#38BDF8" stroke-width="1.2"/>
+    <text x="835" y="184" text-anchor="middle" class="mono" font-size="10.5" font-weight="800" fill="#7DD3FC">KK = Boss Pair: 96%</text>
+  </g>
 
-    <line x1="604" y1="186" x2="926" y2="186" stroke="#1E293B" stroke-width="1.5"/>
+  <!-- Flow Arrow 1 -> 2 -->
+  <text x="758" y="224" text-anchor="middle" class="mono" font-size="11" fill="#475569">▼  Belief Feedback + 36 Sampled Worlds</text>
 
-    <!-- Section B: SetContext + Zobrist-TT Exact Alpha-Beta -->
-    <text x="604" y="210" class="font" font-size="12.5" font-weight="700" fill="#34D399">2. Multi-Core Zobrist-TT Exact Solver</text>
-    <text x="926" y="210" text-anchor="end" class="mono" font-size="10.5" fill="#10B981">Solved 100% | 118 ms</text>
+  <!-- STAGE 2: Role-Specialized MoE + SetContext -->
+  <g class="stage2-box">
+    <rect x="588" y="232" width="340" height="112" rx="10" fill="#111C33" stroke="#10B981" stroke-width="1.4"/>
+    <rect x="602" y="244" width="58" height="18" rx="4" fill="#047857"/>
+    <text x="631" y="257" text-anchor="middle" class="mono" font-size="9.5" font-weight="800" fill="#D1FAE5">STAGE 2</text>
+    <text x="668" y="257" class="font" font-size="12.5" font-weight="800" fill="#34D399">Role MoE + SetContext Scorer</text>
 
-    <!-- Candidate 1: Split KKK -> PAIR KK (WINNING!) -->
-    <g class="win-glow">
-      <rect x="598" y="224" width="334" height="44" rx="7" fill="#064E3B" opacity="0.45" stroke="#10B981" stroke-width="1.2"/>
-    </g>
-    <text x="606" y="242" class="mono" font-size="11.5" font-weight="700" fill="#F8FAFC">PAIR: K K  (拆三条K 抢牌权发顺子)</text>
-    <text x="924" y="242" text-anchor="end" class="mono" font-size="12" font-weight="800" fill="#34D399">WP 97.2%</text>
-    <rect x="606" y="250" width="318" height="11" rx="5" fill="#1E293B"/>
-    <rect x="606" y="250" width="309" height="11" rx="5" fill="url(#winBar)" class="bar-c1"/>
+    <!-- Winning Action Bar -->
+    <text x="602" y="280" class="mono" font-size="11" font-weight="800" fill="#F8FAFC">Split KKK → K♠K♥</text>
+    <rect x="726" y="270" width="136" height="12" rx="6" fill="#1E293B"/>
+    <rect x="726" y="270" width="131" height="12" rx="6" fill="url(#winBar)" class="bar-win"/>
+    <text x="914" y="280" text-anchor="end" class="mono" font-size="11" font-weight="800" fill="#34D399">97% WP</text>
 
-    <!-- Candidate 2: Naive 0-ply PASS (BLUNDER!) -->
-    <text x="606" y="287" class="mono" font-size="11.5" fill="#94A3B8">PASS       (0-ply 贪心保三带一 → 丢先手)</text>
-    <text x="924" y="287" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#F87171">WP 27.8%</text>
-    <rect x="606" y="295" width="318" height="10" rx="5" fill="#1E293B"/>
-    <rect x="606" y="295" width="88" height="10" rx="5" fill="url(#loseBar)" class="bar-c2"/>
+    <!-- Blunder 0-ply Action Bar -->
+    <text x="602" y="308" class="mono" font-size="11" fill="#94A3B8">PASS (keep KKK)</text>
+    <rect x="726" y="298" width="136" height="12" rx="6" fill="#1E293B"/>
+    <rect x="726" y="298" width="38" height="12" rx="6" fill="#EF4444"/>
+    <text x="914" y="308" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#F87171">28% WP</text>
 
-    <line x1="604" y1="324" x2="926" y2="324" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="602" y="332" class="font" font-size="10.5" fill="#94A3B8">Conv1d scores exact (move + remaining hand) side-by-side</text>
+  </g>
 
-    <!-- Section C: Why OpenDou Wins Here -->
-    <text x="604" y="347" class="font" font-size="12" font-weight="700" fill="#FBBF24">3. 关键胜负手解析</text>
-    <text x="604" y="369" class="font" font-size="11" fill="#CBD5E1">• 纯 0-ply 策略舍不得拆 KKK，选择过牌被农民顺对跑光</text>
-    <text x="604" y="389" class="font" font-size="11" fill="#CBD5E1">• Belief Head 算准外面无对2/对A，Zobrist-TT 算穿拆打对K</text>
-    <text x="604" y="409" class="font" font-size="11" fill="#CBD5E1">  后接 56789 顺子 + 大王单2 控场，锁定必胜残局路径</text>
+  <!-- Flow Arrow 2 -> 3 -->
+  <text x="758" y="360" text-anchor="middle" class="mono" font-size="11" fill="#475569">▼  Top Candidates → Exact Tree Verification</text>
+
+  <!-- STAGE 3: 3-Ply Expectimax + Multi-Core Zobrist-TT -->
+  <g class="stage3-box">
+    <rect x="588" y="368" width="340" height="102" rx="10" fill="#111C33" stroke="#F59E0B" stroke-width="1.4"/>
+    <rect x="602" y="380" width="58" height="18" rx="4" fill="#B45309"/>
+    <text x="631" y="393" text-anchor="middle" class="mono" font-size="9.5" font-weight="800" fill="#FEF3C7">STAGE 3</text>
+    <text x="668" y="393" class="font" font-size="12.5" font-weight="800" fill="#FBBF24">3-Ply + Zobrist-TT Solver</text>
+
+    <!-- Visual 3-Node Winning Line Diagram -->
+    <rect x="602" y="408" width="94" height="46" rx="7" fill="#0F172A" stroke="#F59E0B" stroke-width="1.2"/>
+    <text x="649" y="427" text-anchor="middle" class="mono" font-size="10" font-weight="800" fill="#FDE68A">Play K♠K♥</text>
+    <text x="649" y="443" text-anchor="middle" class="font" font-size="9.5" fill="#94A3B8">Seize Lead</text>
+
+    <text x="705" y="435" text-anchor="middle" class="mono" font-size="12" font-weight="800" fill="#64748B">→</text>
+
+    <rect x="714" y="408" width="92" height="46" rx="7" fill="#0F172A" stroke="#475569" stroke-width="1.2"/>
+    <text x="760" y="427" text-anchor="middle" class="mono" font-size="10" font-weight="800" fill="#E2E8F0">Both PASS</text>
+    <text x="760" y="443" text-anchor="middle" class="font" font-size="9.5" fill="#94A3B8">No Pair A/2</text>
+
+    <text x="815" y="435" text-anchor="middle" class="mono" font-size="12" font-weight="800" fill="#64748B">→</text>
+
+    <rect x="824" y="408" width="90" height="46" rx="7" fill="#064E3B" stroke="#34D399" stroke-width="1.4"/>
+    <text x="869" y="427" text-anchor="middle" class="mono" font-size="10" font-weight="800" fill="#6EE7B7">5-9 + RJ/2</text>
+    <text x="869" y="443" text-anchor="middle" class="mono" font-size="9.5" font-weight="800" fill="#A7F3D0">100% WIN</text>
   </g>
 </svg>
