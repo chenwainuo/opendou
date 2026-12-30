@@ -2,9 +2,15 @@
 
 ## 1. 项目简介
 
-**OpenDou** 是一个基于 C++17 与 PyTorch 构建的全量开源斗地主深度强化学习与实时非完全信息搜索框架。此前学术界公认最强的斗地主系统 *PerfectDou* 依赖大规模分布式多机 CPU 与多卡 GPU 集群训练，且仅公开了裁剪过动作空间的闭源 `ONNX` 推理文件，未开源训练系统与底层特征源码。
+**OpenDou** 是一个基于 C++17 与 PyTorch 构建的全量开源斗地主深度强化学习与实时非完全信息搜索框架。相比此前学术界最强的 *PerfectDou* 与 *DouZero*，OpenDou 以单卡算力实现了更高的样本效率与正面胜率优势，核心对比如下：
 
-OpenDou 旨在用极简的单卡硬件实现更高的样本效率与实战棋力。我们在单张 RTX 4090 上训练约 16 GPU-hours，完整开源了底层 C++17 向量化博弈引擎、全量精确牌型 `Role-Specialized MoE` 网络、梯度解耦的 `Detached PTIE` 训练器、多核 `Zobrist-TT` 残局精确求解器以及预训练权重。在快手 *DouZero* 与网易 *PerfectDou* 官方未修改评测环境的镜像复式对局中，OpenDou 均取得正面胜率优势。完整论文拆解与消融实验报告请参阅 [SOTA_V4_VS_PERFECTDOU.md](SOTA_V4_VS_PERFECTDOU.md)。
+- **训练算力与耗时**：仅需单张消费级 RTX 4090 训练约 16 GPU-hours，对比 *PerfectDou* 依赖的 880 核 CPU 加 8 张 GPU 分布式集群，以及 *DouZero* 的 4 张 GPU 加 48 核服务器多日训练。
+- **样本收敛效率**：仅消耗约 2.4 亿训练 frames 即完成超越，样本需求量不到 *PerfectDou* 25 亿 frames 的十分之一、不到 *DouZero* 100 亿 frames 的四十分之一。
+- **官方复式对决胜率**：在对手官方未修改的镜像复式评测中，对阵 *PerfectDou* 综合胜率达 **54.0%–54.2%** 且 `Net ADP` 转正，对阵 *DouZero ADP* 综合胜率达 **55.8%**，对阵人类监督基线 *DouZero SL* 达 **69.2%**。
+- **单步推理与思考延迟**：纯神经网络直出单步均耗不足 3 ms，开启 `3-Ply Expectimax + Zobrist-TT` 实时残局精确搜索后单步均耗约 70 至 180 ms。
+- **全栈代码与权重开源**：完整开源 C++17 向量化博弈引擎、全量 27472 种精确牌型 `Role-Specialized MoE` 网络、`Detached PTIE` 训练器、多核残局求解器与预训练权重，彻底填补 *PerfectDou* 训练代码闭源与抽象动作黑盒的空白。
+
+完整论文逆向拆解与消融实验报告请参阅 [SOTA_V4_VS_PERFECTDOU.md](SOTA_V4_VS_PERFECTDOU.md)。
 
 ---
 
