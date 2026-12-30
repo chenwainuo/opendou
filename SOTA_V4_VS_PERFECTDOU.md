@@ -38,6 +38,10 @@
 | `OpenDou v4 Iter7500` | DouZero ADP | `0-ply` 纯网络 | **55.8%** | **47.7%** | **64.0%** | **0.00** |
 | `OpenDou v4 Iter7500` | DouZero SL | `0-ply` 纯网络 | **69.2%** | **60.7%** | **77.7%** | **+0.87** |
 
+下图记录了单张 RTX 4090 从早期热启动到九百万局收敛全过程中，每隔三百轮迭代对阵官方 *PerfectDou* 与 *DouZero ADP* 的胜率及 `Net ADP` 演化曲线：
+
+![OpenDou Training Win-Rate and Net ADP Curve](assets/win_rate_curve.png)
+
 ---
 
 ## 3. *PerfectDou* 的架构贡献与五大结构性瓶颈

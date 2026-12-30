@@ -26,6 +26,10 @@
 | **DouZero ADP** | `douzero.env.game` | `0-ply` 纯神经网络直出 | **55.8%** | **0.00** |
 | **DouZero SL** | `douzero.env.game` | `0-ply` 纯神经网络直出 | **69.2%** | **+0.87** |
 
+下图展示了单张 RTX 4090 自博弈训练过程中，每隔三百轮迭代在官方未修改评测集上对阵 *PerfectDou* 与 *DouZero* 的真实胜率与净得分差爬升轨迹：
+
+![OpenDou Training Win-Rate and Net ADP Curve](assets/win_rate_curve.png)
+
 ---
 
 ## 3. 系统架构与核心技术
